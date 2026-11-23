@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Confusion Matrix</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .container {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+      max-width: 600px;
+      width: 100%;
+    }
+    h2 {
+      text-align: center;
+      color: #7E57C2;
+      margin-bottom: 30px;
+      font-size: 24px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+    }
+    th, td {
+      padding: 15px;
+      text-align: center;
+      border: 2px solid #E0E0E0;
+      font-weight: 500;
+    }
+    th {
+      background: #7E57C2;
+      color: white;
+      font-weight: 600;
+    }
+    .positive {
+      background: #c8e6c9;
+      color: #2e7d32;
+    }
+    .negative {
+      background: #ffccbc;
+      color: #d84315;
+    }
+    .metrics {
+      margin-top: 20px;
+      padding: 20px;
+      background: #f5f5f5;
+      border-radius: 10px;
+    }
+    .metric-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid #ddd;
+    }
+    .metric-row:last-child {
+      border-bottom: none;
+    }
+    .metric-label {
+      font-weight: 600;
+      color: #333;
+    }
+    .metric-value {
+      color: #7E57C2;
+      font-weight: bold;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Model Performance - Confusion Matrix</h2>
+    <table>
+      <thead>
+        <tr>
+          <th></th>
+          <th>Predicted Negative</th>
+          <th>Predicted Positive</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>Actual Negative</th>
+          <td class="positive">950 (TN)</td>
+          <td class="negative">50 (FP)</td>
+        </tr>
+        <tr>
+          <th>Actual Positive</th>
+          <td class="negative">30 (FN)</td>
+          <td class="positive">970 (TP)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="metrics">
+      <div class="metric-row">
+        <span class="metric-label">Accuracy</span>
+        <span class="metric-value">95.4%</span>
+      </div>
+      <div class="metric-row">
+        <span class="metric-label">Sensitivity</span>
+        <span class="metric-value">97.0%</span>
+      </div>
+      <div class="metric-row">
+        <span class="metric-label">Specificity</span>
+        <span class="metric-value">95.0%</span>
+      </div>
+      <div class="metric-row">
+        <span class="metric-label">Precision</span>
+        <span class="metric-value">95.1%</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

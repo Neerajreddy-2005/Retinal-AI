@@ -171,10 +171,10 @@ const About = () => {
               <div>
                 <h3 className="font-medium text-xl mb-3 text-[#7E57C2] text-center">Confusion Matrix</h3>
                 <div className="bg-white p-4 rounded-xl">
-                  <img 
-                    src="/lovable-uploads/85d673a0-fb60-430d-81b5-04b1288d9361.png" 
-                    alt="Confusion Matrix" 
-                    className="w-full h-full object-contain"
+                  <iframe
+                    src="/confusion-matrix.html"
+                    className="w-full h-full border-none rounded-lg"
+                    style={{ minHeight: "400px" }}
                   />
                 </div>
               </div>

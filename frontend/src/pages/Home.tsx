@@ -33,22 +33,22 @@ const Home = () => {
       {/* Hero Section */}
       <section className="hero-gradient py-20 px-6 rounded-b-3xl">
         <div className="container mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 items-center">
-            <div className="lg:col-span-3">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div>
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
-                Retinal Blindness Detection  
+                Retinal Blindness Detection
                 <span className="text-primary-foreground"> Using Deep Learning</span>
               </h1>
               <p className="text-xl text-white font-medium mb-8 leading-relaxed">
-                Empowering healthcare with AI-driven retinal analysis, achieving an impressive 
-                <span className="font-bold text-primary-foreground"> 95.4% accuracy</span> in detecting 
+                Empowering healthcare with AI-driven retinal analysis, achieving an impressive
+                <span className="font-bold text-primary-foreground"> 95.4% accuracy</span> in detecting
                 common eye conditions.
               </p>
             </div>
-            <div className="flex justify-center lg:col-span-2">
-              <img 
-                src="/lovable-uploads/e5089b7c-0f27-44cc-907c-71a891c82272.png" 
-                alt="Eye Examination with Optometrist" 
+            <div className="flex justify-center lg:col-span-1">
+              <img
+                src="/hero-illustration.svg"
+                alt="Retinal AI Analysis Illustration"
                 className="rounded-2xl shadow-2xl max-w-full h-auto transform rotate-3 object-cover"
                 style={{ maxHeight: "400px", width: "100%" }}
               />
