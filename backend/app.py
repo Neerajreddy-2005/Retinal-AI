@@ -22,7 +22,7 @@ CLASS_LABELS = ['ARMD', 'Cataract', 'Diabetic Retinopathy', 'Glaucoma', 'Normal'
 
 def preprocess_image(image_bytes):
     # Convert bytes to PIL Image
-    img = Image.open(io.BytesIO(image_bytes))
+    img = Image.open(io.BytesIO(image_bytes)).convert('RGB')  # the model needs 3 channels: PNGs can have 1 or 4
     
     # Resize image to match model input size (224x224)
     img = img.resize((224, 224))
