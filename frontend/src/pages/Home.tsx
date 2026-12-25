@@ -7,23 +7,23 @@ import { Eye, Heart, Search, ChartArea, ArrowRight, CheckCircle } from "lucide-r
 const Home = () => {
   const features = [
     {
-      title: "Advanced AI Analysis",
-      description: "Experience instant retinal scan analysis powered by state-of-the-art deep learning technology",
+      title: "Image Analysis",
+      description: "Upload a retinal photo and a ResNet50 model scores it in seconds",
       icon: <Search className="h-8 w-8 mb-4 text-accent-foreground group-hover:text-white" />
     },
     {
-      title: "Comprehensive Detection",
-      description: "Identify multiple eye conditions including Cataract, AMD, DR, and Glaucoma with clinical-grade precision",
+      title: "Five Classes",
+      description: "Compares the photo with Cataract, AMD, DR, Glaucoma and Normal",
       icon: <Eye className="h-8 w-8 mb-4 text-accent-foreground group-hover:text-white" />
     },
     {
-      title: "Detailed Analysis",
-      description: "Receive in-depth reports with visual aids and clear explanations of detected conditions",
+      title: "Every Score Shown",
+      description: "Shows the score of every class in charts, not only the top answer",
       icon: <ChartArea className="h-8 w-8 mb-4 text-accent-foreground group-hover:text-white" />
     },
     {
-      title: "Personalized Care",
-      description: "Get tailored health recommendations and follow-up care suggestions based on your results",
+      title: "Clear Limits",
+      description: "A student screening prototype, not for clinical use: only a specialist can diagnose",
       icon: <Heart className="h-8 w-8 mb-4 text-accent-foreground group-hover:text-white" />
     }
   ];
@@ -36,13 +36,13 @@ const Home = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
-                Retinal Blindness Detection
+                Retinal Disease Screening
                 <span className="text-primary-foreground"> Using Deep Learning</span>
               </h1>
               <p className="text-xl text-white font-medium mb-8 leading-relaxed">
-                Empowering healthcare with AI-driven retinal analysis, achieving an impressive
-                <span className="font-bold text-primary-foreground"> 95.4% accuracy</span> in detecting
-                common eye conditions.
+                A screening prototype for five classes of retinal photo, with
+                <span className="font-bold text-primary-foreground"> 95.1% accuracy</span> on 473 test
+                images. Not for clinical use.
               </p>
             </div>
             <div className="flex justify-center lg:col-span-1">
@@ -61,11 +61,10 @@ const Home = () => {
       <section className="py-20 px-6 bg-gradient-to-br from-background via-accent to-background">
         <div className="container mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold mb-4 text-primary">Excellence in Eye Care</h2>
+            <h2 className="text-3xl font-bold mb-4 text-primary">What It Does</h2>
             <div className="h-1 w-20 bg-gradient-to-r from-primary to-secondary mx-auto mb-6"></div>
             <p className="text-lg text-foreground/80 max-w-2xl mx-auto font-medium">
-              Combining cutting-edge AI technology with medical expertise for precise, 
-              rapid detection of retinal conditions.
+              A deep-learning model that suggests which retinal condition a photo looks most like.
             </p>
           </div>
 
@@ -92,7 +91,7 @@ const Home = () => {
             <h2 className="text-3xl font-bold mb-4 text-primary">How It Works</h2>
             <div className="h-1 w-20 bg-gradient-to-r from-primary to-secondary mx-auto mb-6"></div>
             <p className="text-gray-600 max-w-2xl mx-auto">
-              Get accurate retinal disease detection in just three simple steps.
+              From photo to result in three steps.
             </p>
           </div>
 
@@ -103,7 +102,7 @@ const Home = () => {
               </div>
               <h3 className="font-bold text-xl mb-3 text-gray-900">Upload Your Scan</h3>
               <p className="text-gray-700">
-                Simply upload a high-quality retinal scan image to our secure platform.
+                Choose a retinal (fundus) photo of up to 10 MB.
               </p>
             </div>
             
@@ -113,7 +112,7 @@ const Home = () => {
               </div>
               <h3 className="font-bold text-xl mb-3 text-gray-900">AI Analysis</h3>
               <p className="text-gray-700">
-                Our advanced ResNet50 model analyzes your image for signs of common retinal conditions.
+                A ResNet50 model scores the photo for four conditions and Normal.
               </p>
             </div>
             
@@ -121,9 +120,9 @@ const Home = () => {
               <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-6">
                 <span className="text-white font-bold text-2xl">3</span>
               </div>
-              <h3 className="font-bold text-xl mb-3 text-gray-900">Get Results & Recommendations</h3>
+              <h3 className="font-bold text-xl mb-3 text-gray-900">See the Scores</h3>
               <p className="text-gray-700">
-                Receive a detailed report with visualization and personalized recommendations.
+                See the predicted condition and the score of every class.
               </p>
             </div>
           </div>
@@ -146,11 +145,11 @@ const Home = () => {
         <div className="container mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 className="text-3xl font-bold mb-4 text-primary">Ready to Check Your Eye Health?</h2>
+              <h2 className="text-3xl font-bold mb-4 text-primary">Try the Prototype</h2>
               <div className="h-1 w-20 bg-gradient-to-r from-primary to-secondary mb-6"></div>
               <p className="text-lg mb-8 text-gray-600">
-                Early detection is crucial for preventing vision loss. Use our AI-powered platform to get 
-                insights into your retinal health today.
+                Upload a sample retinal photo and see how the model scores it. For a question about your own 
+                eyes, see an eye specialist.
               </p>
               <Button 
                 variant="secondary" 
@@ -158,25 +157,25 @@ const Home = () => {
                 className="bg-primary text-white hover:bg-primary/90 px-8 py-6 text-lg rounded-full"
               >
                 <Link to="/diagnosis" className="flex items-center gap-2">
-                  Start Free Diagnosis <ArrowRight className="h-5 w-5" />
+                  Open the Screening Page <ArrowRight className="h-5 w-5" />
                 </Link>
               </Button>
             </div>
             <div className="max-w-md mx-auto lg:mx-0 lg:ml-auto">
               <div className="bg-gradient-to-br from-background via-accent to-background p-6 rounded-xl shadow-xl">
-                <h3 className="font-bold text-xl mb-4">Did You Know?</h3>
+                <h3 className="font-bold text-xl mb-4">About the Model</h3>
                 <ul className="space-y-3">
                   <li className="flex items-start">
                     <CheckCircle className="h-5 w-5 text-green-500 mr-2 mt-1 flex-shrink-0" />
-                    <span>Early detection of retinal diseases can prevent up to 95% of vision loss cases.</span>
+                    <span>ResNet50 with transfer learning, trained in 2025.</span>
                   </li>
                   <li className="flex items-start">
                     <CheckCircle className="h-5 w-5 text-green-500 mr-2 mt-1 flex-shrink-0" />
-                    <span>Our AI model is trained on over 100,000 clinical retinal images.</span>
+                    <span>Trained on about 14,000 public retinal images.</span>
                   </li>
                   <li className="flex items-start">
                     <CheckCircle className="h-5 w-5 text-green-500 mr-2 mt-1 flex-shrink-0" />
-                    <span>Regular eye check-ups, combined with AI screening, provide the best protection for your vision.</span>
+                    <span>450 of 473 test images were classified correctly (95.1%).</span>
                   </li>
                 </ul>
               </div>

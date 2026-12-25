@@ -1,6 +1,6 @@
-# RetinalAI - Automated Retinal Diagnosis
+# RetinalAI - Retinal Screening Prototype
 
-An AI-powered platform for automated retinal disease detection using deep learning.
+The website of a student screening prototype. Not for clinical use.
 
 ## Setup
 

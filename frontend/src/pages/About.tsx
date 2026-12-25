@@ -45,42 +45,48 @@ const About = () => {
     { name: "normal", ARMD: 0, cataract: 4, diabetic_retinopathy: 0, glaucoma: 6, normal: 97 }
   ];
 
+  const classes = [
+    { key: "ARMD", label: "ARMD" },
+    { key: "cataract", label: "Cataract" },
+    { key: "diabetic_retinopathy", label: "DR" },
+    { key: "glaucoma", label: "Glaucoma" },
+    { key: "normal", label: "Normal" }
+  ] as const;
+
   return (
     <div className="container mx-auto py-12 px-6">
       <div className="mb-16 text-center">
         <h1 className="text-5xl font-bold mb-6 text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-purple-500 leading-tight px-4">
-          Pioneering AI in Eye Care
+          About RetinalAI
         </h1>
         <div className="h-1 w-20 bg-gradient-to-r from-pink-500 to-purple-500 mx-auto mb-8"></div>
         <p className="text-xl text-foreground/80 max-w-4xl mx-auto text-center font-medium leading-relaxed pb-4 px-6">
-          Leading the revolution in early detection and management of retinal diseases 
-          through advanced artificial intelligence.
+          A student project that tests how well a deep-learning model can screen retinal photos. 
+          It is a prototype and not for clinical use.
         </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
         <div className="order-2 lg:order-1">
-          <h2 className="text-3xl font-bold mb-4 text-primary">Our Vision</h2>
+          <h2 className="text-3xl font-bold mb-4 text-primary">The Project</h2>
           <div className="h-1 w-20 bg-gradient-to-r from-primary to-secondary mb-6 rounded-full"></div>
           <p className="text-foreground/80 mb-6 text-lg leading-relaxed pb-1">
-            At RetinalAI, we're revolutionizing eye disease detection through innovative AI technology. 
-            Our mission is to make advanced diagnostic capabilities accessible worldwide, helping prevent 
-            vision loss through early detection.
+            RetinalAI looks at a retinal (fundus) photo and suggests which of four conditions it looks most 
+            like, or Normal. It was built during an AI internship in 2025.
           </p>
           <p className="text-foreground/80 mb-6 text-lg leading-relaxed pb-1">
-            With our state-of-the-art deep learning models, we've achieved a remarkable 
-            <span className="text-primary font-bold"> 95.4% accuracy</span> in detecting common 
-            retinal conditions, matching the precision of experienced ophthalmologists.
+            On 473 test images the model was right 450 times, which is 
+            <span className="text-primary font-bold"> 95.1% accuracy</span>. It has not been tested on 
+            patients or compared with doctors.
           </p>
           <p className="text-foreground/80 text-lg leading-relaxed pb-1">
-            We believe that prevention is the key to preserving vision. Our platform serves as a 
-            crucial screening tool, enabling timely interventions and providing peace of mind 
-            through reliable results.
+            Known limits: it gives an answer even for pictures that aren't retinal photos, and it was tested 
+            on the same public datasets it learned from, so results on other cameras may be lower.
           </p>
         </div>
 
         <div className="bg-gradient-to-br from-pink-200 via-pink-100 to-rose-50 p-8 rounded-2xl shadow-lg order-1 lg:order-2">
-          <h2 className="text-3xl font-bold mb-4 text-purple-800">What We Detect</h2>
+          <h2 className="text-3xl font-bold mb-4 text-purple-800">What It Looks For</h2>
           <ul className="space-y-4">
             <li className="flex items-start bg-white/60 backdrop-blur-sm p-4 rounded-lg hover:bg-white/80 transition-colors duration-300">
               <span className="text-fuchsia-500 font-bold mr-2">•</span>
@@ -125,7 +131,7 @@ const About = () => {
                 </div>
                 <h3 className="text-xl font-bold mb-4">Deep Neural Networks</h3>
                 <p className="text-gray-600 leading-relaxed">
-                  Our system uses multiple layers of neural networks to identify patterns in retinal images that may be invisible to the human eye.
+                  A ResNet50 network turns the photo into patterns and scores them against five classes.
                 </p>
               </div>
 
@@ -135,7 +141,7 @@ const About = () => {
                 </div>
                 <h3 className="text-xl font-bold mb-4">TensorFlow Architecture</h3>
                 <p className="text-gray-600 leading-relaxed">
-                  Built on Google's TensorFlow, our models benefit from continuous optimization and scaling across different deployment scenarios.
+                  Trained with TensorFlow and served as a TensorFlow Lite model behind a small Flask API.
                 </p>
               </div>
 
@@ -145,7 +151,7 @@ const About = () => {
                 </div>
                 <h3 className="text-xl font-bold mb-4">Transfer Learning</h3>
                 <p className="text-gray-600 leading-relaxed">
-                  We leverage pre-trained models to achieve exceptional accuracy even with limited training data for rare conditions.
+                  The network started from weights learned on everyday photos, then learned from retinal ones.
                 </p>
               </div>
             </div>
@@ -161,7 +167,7 @@ const About = () => {
             <div className="flex justify-center items-center h-64">
               <div className="w-64 h-64 rounded-full bg-[#F3F0FF] flex items-center justify-center border-8 border-[#F8F6FF] shadow-lg">
                 <div>
-                  <p className="text-6xl font-bold text-[#7C4DFF]">95.4<span className="text-3xl">%</span></p>
+                  <p className="text-6xl font-bold text-[#7C4DFF]">95.1<span className="text-3xl">%</span></p>
                   <p className="text-[#777777] text-center font-medium">Test Accuracy</p>
                 </div>
               </div>
@@ -171,11 +177,31 @@ const About = () => {
               <div>
                 <h3 className="font-medium text-xl mb-3 text-[#7E57C2] text-center">Confusion Matrix</h3>
                 <div className="bg-white p-4 rounded-xl">
-                  <iframe
-                    src="/confusion-matrix.html"
-                    className="w-full h-full border-none rounded-lg"
-                    style={{ minHeight: "400px" }}
-                  />
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-sm">
+                      <caption className="text-[#777777] pb-3">Rows: true class. Columns: predicted class. 473 test images.</caption>
+                      <thead>
+                        <tr className="border-b border-[#F3F0FF]">
+                          <td />
+                          {classes.map(({ key, label }) => (
+                            <th key={key} scope="col" className="p-2 text-[#6C2BD9] font-bold">{label}</th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {confusionMatrixData.map((row, index) => (
+                          <tr key={row.name} className="border-b border-[#F3F0FF]">
+                            <th scope="row" className="p-2 text-left text-[#2E2E2E]">{classes[index].label}</th>
+                            {classes.map(({ key }, column) => (
+                              <td key={key} className={`p-2 text-center text-[#2E2E2E] ${column === index ? "bg-[#F3F0FF] font-bold" : ""}`}>
+                                {row[key]}
+                              </td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
                 </div>
               </div>
 
@@ -316,8 +342,6 @@ const About = () => {
                         <h4 className="text-[#6C2BD9] font-medium mb-3">Dataset Statistics</h4>
                         <ul className="text-[#2E2E2E] text-sm space-y-1">
                           <li><span className="text-[#E91E63]">•</span> Total Images: Approximately 14,000</li>
-                          <li><span className="text-[#E91E63]">•</span> Balanced class distribution</li>
-                          <li><span className="text-[#E91E63]">•</span> High-quality Images</li>
                           <li><span className="text-[#E91E63]">•</span> Pre-defined class Labels</li>
                         </ul>
                       </div>
@@ -328,7 +352,7 @@ const About = () => {
             </div>
 
             <p className="text-[#777777] text-center leading-relaxed mt-8">
-              Our model achieves exceptional performance across all disease categories, with particularly high accuracy in Cataract, Diabetic Retinopathy, and Glaucoma detection.
+              Most mistakes are between Glaucoma, Cataract and Normal. These results were recorded in 2025 and the training code is not published yet, so they can't be reproduced from this repository.
             </p>
           </div>
         </div>

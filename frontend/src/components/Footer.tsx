@@ -1,6 +1,6 @@
 
 import { Link } from "react-router-dom";
-import { Eye, Heart, Mail, Phone, MapPin } from "lucide-react";
+import { Eye, Heart, Mail } from "lucide-react";
 
 const Footer = () => {
   return (
@@ -15,8 +15,7 @@ const Footer = () => {
               </span>
             </Link>
             <p className="mt-4 text-white/90 text-sm leading-relaxed">
-              Transforming eye care through advanced AI technology, making early detection 
-              accessible and efficient for everyone.
+              A student screening prototype for retinal photos. Not for clinical use.
             </p>
           </div>
           <div className="col-span-1">
@@ -31,7 +30,7 @@ const Footer = () => {
               <li>
                 <Link to="/diagnosis" className="text-white/80 hover:text-white transition-colors text-sm flex items-center gap-2">
                   <Eye className="h-4 w-4" />
-                  Diagnosis
+                  Screening
                 </Link>
               </li>
               <li>
@@ -49,18 +48,16 @@ const Footer = () => {
             </ul>
           </div>
           <div className="col-span-1">
-            <h3 className="font-medium text-lg mb-4">Contact Us</h3>
-            <address className="not-italic text-white/80 text-sm space-y-3">
-              <p className="flex items-center gap-2"><MapPin className="h-4 w-4" /> 123 Medical Center Drive</p>
-              <p className="flex items-center gap-2"><MapPin className="h-4 w-4" /> Health City, HC 12345</p>
-              <p className="flex items-center gap-2"><Mail className="h-4 w-4" /> info@retinalai.com</p>
-              <p className="flex items-center gap-2"><Phone className="h-4 w-4" /> +1 (555) 123-4567</p>
-            </address>
+            <h3 className="font-medium text-lg mb-4">About This Site</h3>
+            <p className="text-white/80 text-sm leading-relaxed">
+              Built by Venkat Neeraj Reddy. The code is on{" "}
+              <a href="https://github.com/Neerajreddy-2005/Retinal-AI" target="_blank" rel="noopener noreferrer" className="underline hover:text-white">GitHub</a>.
+            </p>
           </div>
         </div>
         <div className="border-t border-white/20 mt-10 pt-6">
           <p className="text-center text-white/80 text-sm">
-            © {new Date().getFullYear()} RetinalAI. Empowering Vision Through Innovation.
+            © {new Date().getFullYear()} RetinalAI
           </p>
         </div>
       </div>

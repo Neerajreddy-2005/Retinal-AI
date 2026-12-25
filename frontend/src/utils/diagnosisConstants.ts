@@ -1,33 +1,14 @@
-export const healthTips = {
-  ARMD: [
-    "Schedule an appointment with a retina specialist immediately",
-    "Monitor your vision with an Amsler grid daily",
-    "Take AREDS supplements as recommended by your doctor",
-    "Maintain a healthy diet rich in antioxidants"
-  ],
-  Cataract: [
-    "Schedule an appointment with an ophthalmologist for a complete evaluation",
-    "Protect your eyes from UV radiation with quality sunglasses",
-    "Consider cataract surgery if vision is significantly affected",
-    "Regular eye check-ups are essential to monitor progression"
-  ],
-  "Diabetic Retinopathy": [
-    "Schedule an urgent appointment with a retina specialist",
-    "Maintain tight control of blood glucose levels",
-    "Monitor blood pressure and cholesterol regularly",
-    "Follow a diabetic-friendly diet and exercise plan"
-  ],
-  Glaucoma: [
-    "See a glaucoma specialist immediately for pressure measurement",
-    "Use prescribed eye drops consistently as directed",
-    "Avoid activities that increase eye pressure",
-    "Schedule regular follow-ups to monitor intraocular pressure"
-  ],
+// General next steps only: no treatment advice, because this is not a medical product.
+const SEE_A_SPECIALIST = "Ask an eye specialist for a proper examination: only they can confirm or rule out a condition";
+
+export const nextSteps = {
+  ARMD: [SEE_A_SPECIALIST, "ARMD affects the macula, the centre of the retina, and so central vision"],
+  Cataract: [SEE_A_SPECIALIST, "A cataract is a clouding of the lens of the eye"],
+  "Diabetic Retinopathy": [SEE_A_SPECIALIST, "Diabetic retinopathy is damage to the retina's blood vessels linked to diabetes"],
+  Glaucoma: [SEE_A_SPECIALIST, "Glaucoma damages the optic nerve and often has no early symptoms"],
   Normal: [
-    "Continue regular eye exams (every 1-2 years)",
-    "Maintain a balanced diet rich in vitamins A, C, E, and omega-3 fatty acids",
-    "Protect your eyes from UV exposure with quality sunglasses",
-    "Take regular screen breaks using the 20-20-20 rule"
+    "A \"Normal\" result does not rule out an eye condition: the model can be wrong and knows only four",
+    "Keep having regular eye examinations"
   ]
 };
 
@@ -41,7 +22,7 @@ export const COLOR_MAP = {
 
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
-export const mockPrediction = async (file: File): Promise<any> => {
+export const requestPrediction = async (file: File): Promise<any> => {
   const formData = new FormData();
   formData.append('image', file);
 

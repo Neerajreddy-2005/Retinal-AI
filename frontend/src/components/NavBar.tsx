@@ -22,7 +22,7 @@ const NavBar = () => {
             Home
           </Link>
           <Link to="/diagnosis" className="text-secondary hover:text-primary font-medium transition-colors">
-            Diagnosis
+            Screening
           </Link>
           <Link to="/about" className="text-secondary hover:text-primary font-medium transition-colors">
             About
@@ -71,7 +71,7 @@ const NavBar = () => {
               className="text-secondary hover:text-primary font-medium transition-colors px-3 py-2"
               onClick={() => setIsMobileMenuOpen(false)}
             >
-              Diagnosis
+              Screening
             </Link>
             <Link
               to="/about"

@@ -39,7 +39,7 @@ const ResultsSection = ({ result }: ResultsSectionProps) => {
         {result && (
           <div>
             <div className="mb-6 p-4 rounded-xl purple-gradient text-white">
-              <h3 className="font-medium text-lg mb-2">Diagnosis:</h3>
+              <h3 className="font-medium text-lg mb-2">Predicted condition:</h3>
               <div className="flex items-center">
                 <span className="text-2xl font-bold">
                   {result.prediction}
