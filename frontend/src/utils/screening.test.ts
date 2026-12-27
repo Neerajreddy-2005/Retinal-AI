@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test, { mock } from "node:test";
+import { perHundred } from "./modelResults.ts";
 import { fileProblem, limitFor, percent, requestPrediction, topScore } from "./screening.ts";
 
 const photo = new File(["x"], "eye.jpg", { type: "image/jpeg" });
@@ -43,4 +44,10 @@ test("each failure has its own message", async () => {
   await assert.rejects(ask, /couldn't be reached/);
   serverAnswers(async () => { throw new DOMException("", "TimeoutError"); });
   await assert.rejects(ask, /too long/);
+});
+
+test("the dots of a test add up to 100", () => {
+  assert.deepEqual(perHundred([2390, 745, 3763]), [35, 11, 54]);
+  assert.deepEqual(perHundred([1, 1, 1]), [34, 33, 33]);
+  assert.deepEqual(perHundred([5, 0, 0]), [100, 0, 0]);
 });

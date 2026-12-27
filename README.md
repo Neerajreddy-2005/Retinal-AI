@@ -11,6 +11,7 @@
 For the other photos it answers "Unsure". The figures for new hospitals come from models trained without them, two hospitals at a time; the website's model has trained on all eight. Everything is in [`training/report.json`](training/report.json).
 
 **Known limits**
+- The figures for hospitals it trained on are probably too high. The "Sylhet" photos are 224-pixel copies of the [Eye Disease Image Dataset](https://doi.org/10.17632/s9bfhswzjb.1). On 37 of its held-back glaucoma photos, the model was right on 20 of the small copies but on only 6 of the full-size photos.
 - At new hospitals it finds 33% of the cataracts, 58% of the glaucoma and 36% of the other conditions.
 - There, about 1 in 10 photos that show a condition still get the answer "Normal" (324 of 3,204).
 - A high score doesn't mean it is right. The heatmap shows what raised the score in one of the two models, which can be the edge of the photo rather than the disease. The black corners around the eye raise the score of every photo, so the heatmap leaves them out.
@@ -24,7 +25,15 @@ Compared with an earlier single model on the same four new hospitals (2,752 phot
 
 ## Training data
 
-Public eye-photo collections. Their photos are not in this repository, except for the website's six samples: test photos of RFMiD that the model never trained on, cropped and made smaller, by Samiksha Pachade and others, 2021, [Data 6(2), 14](https://www.mdpi.com/2306-5729/6/2/14), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Public eye-photo collections. Their photos are not in this repository, except for the website's six samples. The model never trained on those six. They were cropped and made smaller, and all are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/):
+
+- **ARMD and normal:** test photos of RFMiD, by Samiksha Pachade and others, 2021, [Data 6(2), 14](https://www.mdpi.com/2306-5729/6/2/14)
+- **Cataract:** a mild one from [CSDI](https://huggingface.co/datasets/RainyNight/CSDI), by Zixun Xie and others, 2025. Only its stronger cataracts were used for training.
+- **Diabetic retinopathy and both glaucoma photos:** `DR1263`, `Glaucoma1341` and `Glaucoma1157` of the [Eye Disease Image Dataset](https://doi.org/10.17632/s9bfhswzjb.1), by Mohammad Riadur Rashid and others, 2024. The "Sylhet" photos below are small copies of this collection; these three were in the part kept for testing.
+
+The samples were picked because they are clear, so they don't show how often the model is right. The test results do.
+
+The collections:
 
 - **Trained on:** [ODIR-5K](https://huggingface.co/datasets/bumbledeep/odir), [RFMiD](https://www.kaggle.com/datasets/andrewmvd/retinal-disease-classification), [APTOS 2019](https://www.kaggle.com/datasets/mariaherrerot/aptos2019), [SMDG](https://www.kaggle.com/datasets/deathtrooper/multichannel-glaucoma-benchmark-dataset) (10 of its glaucoma collections), [Sylhet eye disease photos](https://www.kaggle.com/datasets/mahin661/eye-disease-classification-fundus-image-dataset)
 - **First used as new hospitals, then trained on:** [FIVES](https://www.kaggle.com/datasets/mohamedbounechada/fives-a-fundus-image), [JSIEC](https://www.kaggle.com/datasets/linchundan/fundusimage1000), [Cataract dataset](https://www.kaggle.com/datasets/jr2ngb/cataractdataset), [HYGD](https://www.kaggle.com/datasets/nilesh2042/hillel-yaffe-glaucoma-dataset-hygd-images), and four from outside Kaggle:
@@ -51,9 +60,11 @@ Retinal-AI/
   │   └── venv/                 # (optional) Python virtual environment
   ├── frontend/
   │   ├── src/                  # React source code
+  │   │   └── eye/              # The globe on the first page (WebGL, no library)
   │   ├── public/               # Sample photos and security headers
   │   ├── package.json          # Frontend dependencies
   │   ├── vite.config.ts        # Vite config
+  │   ├── prerender.ts          # Writes each page's text into its HTML file after the build
   │   └── ...                   # Other config and build files
   ├── training/                 # Trains and tests the model (Kaggle GPU)
   └── README.md                 # Project documentation
@@ -67,6 +78,8 @@ Retinal-AI/
 2. **Frontend sends the image to the backend `/predict` endpoint.**
 3. **Backend processes the image using the model and returns a predicted condition, "Unsure" or "Not an eye photo", with a heatmap.**
 4. **Frontend displays the result and the score of every class.**
+
+The pages can be read before the code has loaded. The globe is loaded after that; without WebGL, or when a visitor asks for less motion, the page shows plain photos instead.
 
 ---
 

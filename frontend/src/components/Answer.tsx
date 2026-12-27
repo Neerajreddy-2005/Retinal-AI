@@ -30,14 +30,14 @@ const Answer = ({ result, comparison }: { result: Prediction; comparison?: strin
 
   return (
     <>
-      <h2 className="text-title font-semibold">{HEADINGS[result.prediction] ?? result.prediction}</h2>
-      {comparison && <p className="mt-2 font-medium">{comparison}</p>}
-      <p className="mt-2">
+      <h2 className="text-title font-light">{HEADINGS[result.prediction] ?? result.prediction}</h2>
+      {comparison && <p className="mt-4 font-semibold">{comparison}</p>}
+      <p className="mt-3">
         {result.prediction === UNSURE
           ? `The highest score is ${percent(score)}, for ${label}. It needs ${limitFor(label) * 100}% to give that answer.`
           : MEANING[result.prediction]}
       </p>
-      {advice && <p className="mt-2">{advice}</p>}
+      {advice && <p className="mt-3">{advice}</p>}
     </>
   );
 };

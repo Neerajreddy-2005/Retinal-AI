@@ -33,3 +33,14 @@ export const FOUND = [
   { name: "Normal", known: [1102, 1410], unseen: [2520, 3694] },
   { name: "Other condition", known: [256, 357], unseen: [267, 744] },
 ];
+
+/** Shares out 100 dots by the counts. The dots lost by rounding down go to the largest remainders. */
+export const perHundred = (counts: number[]) => {
+  const total = counts.reduce((sum, count) => sum + count, 0);
+  const exact = counts.map((count) => (count / total) * 100);
+  const dots = exact.map(Math.floor);
+  const byRemainder = exact.map((_, i) => i).sort((a, b) => exact[b] - dots[b] - (exact[a] - dots[a]));
+  const missing = 100 - dots.reduce((sum, count) => sum + count, 0);
+  for (const i of byRemainder.slice(0, missing)) dots[i] += 1;
+  return dots;
+};

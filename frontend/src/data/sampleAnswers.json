@@ -1,30 +1,4 @@
 {
-  "diabetic-retinopathy": {
-    "confidence": {
-      "ARMD": 0.004835726693272591,
-      "Cataract": 0.007529453374445438,
-      "Diabetic Retinopathy": 0.9639869928359985,
-      "Glaucoma": 0.005109257996082306,
-      "Normal": 0.00640134746208787,
-      "Not an eye photo": 0.006042796652764082,
-      "Other condition": 0.006094418466091156
-    },
-    "heatmap": "/samples/diabetic-retinopathy-heatmap.jpg",
-    "prediction": "Diabetic Retinopathy"
-  },
-  "normal": {
-    "confidence": {
-      "ARMD": 0.005473005585372448,
-      "Cataract": 0.004116752650588751,
-      "Diabetic Retinopathy": 0.007831397466361523,
-      "Glaucoma": 0.0024915917310863733,
-      "Normal": 0.9657938480377197,
-      "Not an eye photo": 0.006464120466262102,
-      "Other condition": 0.007829434238374233
-    },
-    "heatmap": "/samples/normal-heatmap.jpg",
-    "prediction": "Normal"
-  },
   "armd": {
     "confidence": {
       "ARMD": 0.9455774426460266,
@@ -35,46 +9,72 @@
       "Not an eye photo": 0.0075510465539991856,
       "Other condition": 0.011849965900182724
     },
-    "heatmap": "/samples/armd-heatmap.jpg",
+    "heatmap": "/samples/armd-heatmap.webp",
     "prediction": "ARMD"
   },
-  "retinitis": {
+  "diabetic-retinopathy": {
     "confidence": {
-      "ARMD": 0.0021130067761987448,
-      "Cataract": 0.004839679226279259,
-      "Diabetic Retinopathy": 0.002456438494846225,
-      "Glaucoma": 0.0019579576328396797,
-      "Normal": 0.002467117039486766,
-      "Not an eye photo": 0.0037656351923942566,
-      "Other condition": 0.9824001789093018
+      "ARMD": 0.009977821260690689,
+      "Cataract": 0.007966270670294762,
+      "Diabetic Retinopathy": 0.9417900443077087,
+      "Glaucoma": 0.008077388629317284,
+      "Normal": 0.013591594062745571,
+      "Not an eye photo": 0.007281907834112644,
+      "Other condition": 0.01131476555019617
     },
-    "heatmap": "/samples/retinitis-heatmap.jpg",
-    "prediction": "Other condition"
+    "heatmap": "/samples/diabetic-retinopathy-heatmap.webp",
+    "prediction": "Diabetic Retinopathy"
+  },
+  "cataract": {
+    "confidence": {
+      "ARMD": 0.004098974633961916,
+      "Cataract": 0.9475829601287842,
+      "Diabetic Retinopathy": 0.004868024028837681,
+      "Glaucoma": 0.005453423131257296,
+      "Normal": 0.02582389861345291,
+      "Not an eye photo": 0.006228446960449219,
+      "Other condition": 0.005944178439676762
+    },
+    "heatmap": "/samples/cataract-heatmap.webp",
+    "prediction": "Cataract"
+  },
+  "glaucoma": {
+    "confidence": {
+      "ARMD": 0.005963357165455818,
+      "Cataract": 0.006740315817296505,
+      "Diabetic Retinopathy": 0.003107495838776231,
+      "Glaucoma": 0.9661219716072083,
+      "Normal": 0.007271666079759598,
+      "Not an eye photo": 0.006335982121527195,
+      "Other condition": 0.0044591473415493965
+    },
+    "heatmap": "/samples/glaucoma-heatmap.webp",
+    "prediction": "Glaucoma"
+  },
+  "normal": {
+    "confidence": {
+      "ARMD": 0.006751243025064468,
+      "Cataract": 0.005820445250719786,
+      "Diabetic Retinopathy": 0.013766336254775524,
+      "Glaucoma": 0.03502774238586426,
+      "Normal": 0.9204235076904297,
+      "Not an eye photo": 0.00777877401560545,
+      "Other condition": 0.010431886650621891
+    },
+    "heatmap": "/samples/normal-heatmap.webp",
+    "prediction": "Normal"
   },
   "unsure": {
     "confidence": {
-      "ARMD": 0.014086486771702766,
-      "Cataract": 0.006626815069466829,
-      "Diabetic Retinopathy": 0.7865215539932251,
-      "Glaucoma": 0.003019067458808422,
-      "Normal": 0.01366653386503458,
-      "Not an eye photo": 0.006597208324819803,
-      "Other condition": 0.1694822758436203
+      "ARMD": 0.0031303579453378916,
+      "Cataract": 0.006520400755107403,
+      "Diabetic Retinopathy": 0.00937400572001934,
+      "Glaucoma": 0.6315451264381409,
+      "Normal": 0.26624274253845215,
+      "Not an eye photo": 0.008331991732120514,
+      "Other condition": 0.07485534250736237
     },
     "heatmap": null,
     "prediction": "Unsure"
-  },
-  "drusen": {
-    "confidence": {
-      "ARMD": 0.0104915676638484,
-      "Cataract": 0.004118252079933882,
-      "Diabetic Retinopathy": 0.03984241187572479,
-      "Glaucoma": 0.01601075381040573,
-      "Normal": 0.7982843518257141,
-      "Not an eye photo": 0.006735475733876228,
-      "Other condition": 0.1245172843337059
-    },
-    "heatmap": "/samples/drusen-heatmap.jpg",
-    "prediction": "Normal"
   }
 }
