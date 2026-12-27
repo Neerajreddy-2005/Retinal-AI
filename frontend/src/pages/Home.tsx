@@ -1,191 +1,240 @@
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ChangeEvent } from "react";
 import { Link } from "react-router-dom";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Eye, Heart, Search, ChartArea, ArrowRight, CheckCircle } from "lucide-react";
+import Answer from "@/components/Answer";
+import Scores from "@/components/Scores";
+import TestResults from "@/components/TestResults";
+import { SAMPLES, type Sample } from "@/utils/samples";
+import { fileProblem, NOT_AN_EYE, requestPrediction, UNSURE, type Prediction } from "@/utils/screening";
+
+const SLOW_AFTER = 5_000;
+
+interface Shown {
+  photo: string;
+  sample?: Sample;
+  file?: File;
+  result?: Prediction;
+  problem?: string;
+}
+
+const showSample = (sample: Sample): Shown => ({ photo: sample.photo, sample, result: sample.result });
 
 const Home = () => {
-  const features = [
-    {
-      title: "Image Analysis",
-      description: "Upload a retinal photo and a ResNet50 model scores it in seconds",
-      icon: <Search className="h-8 w-8 mb-4 text-accent-foreground group-hover:text-white" />
-    },
-    {
-      title: "Five Classes",
-      description: "Compares the photo with Cataract, AMD, DR, Glaucoma and Normal",
-      icon: <Eye className="h-8 w-8 mb-4 text-accent-foreground group-hover:text-white" />
-    },
-    {
-      title: "Every Score Shown",
-      description: "Shows the score of every class in charts, not only the top answer",
-      icon: <ChartArea className="h-8 w-8 mb-4 text-accent-foreground group-hover:text-white" />
-    },
-    {
-      title: "Clear Limits",
-      description: "A student screening prototype, not for clinical use: only a specialist can diagnose",
-      icon: <Heart className="h-8 w-8 mb-4 text-accent-foreground group-hover:text-white" />
+  const [shown, setShown] = useState<Shown>(() => showSample(SAMPLES[0]));
+  const [refused, setRefused] = useState<string | null>(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const [isSlow, setIsSlow] = useState(false);
+  const [hasPreview, setHasPreview] = useState(true);
+  const request = useRef<AbortController | null>(null);
+  const viewer = useRef<HTMLDivElement>(null);
+  const isWaiting = !shown.result && !shown.problem;
+
+  const show = (next: Shown) => {
+    request.current?.abort(); // an older photo's late answer must not replace this one
+    setRefused(null);
+    setHasPreview(true);
+    setShown(next);
+  };
+
+  const check = useCallback(async (file: File, photo: string) => {
+    show({ photo, file });
+    const mine = new AbortController();
+    request.current = mine;
+    let answer: Pick<Shown, "result" | "problem">;
+    try {
+      answer = { result: await requestPrediction(file, mine.signal) };
+    } catch (error) {
+      answer = { problem: (error as Error).message };
     }
-  ];
+    if (!mine.signal.aborted) setShown({ photo, file, ...answer });
+  }, []);
+
+  const choose = useCallback((file: File | undefined) => {
+    if (!file) return;
+    const problem = fileProblem(file);
+    if (problem) {
+      setRefused(problem);
+      return;
+    }
+    check(file, URL.createObjectURL(file));
+    viewer.current?.scrollIntoView({ block: "nearest" });
+  }, [check]);
+
+  // A photo can be dropped anywhere on the page: a near miss would otherwise open the file and leave the site.
+  useEffect(() => {
+    const holdsFiles = (event: DragEvent) => event.dataTransfer?.types.includes("Files");
+    const over = (event: DragEvent) => {
+      if (!holdsFiles(event)) return;
+      event.preventDefault();
+      setIsDragging(true);
+    };
+    const leave = (event: DragEvent) => {
+      if (!event.relatedTarget) setIsDragging(false);
+    };
+    const drop = (event: DragEvent) => {
+      if (!holdsFiles(event)) return;
+      event.preventDefault();
+      setIsDragging(false);
+      choose(event.dataTransfer?.files[0]);
+    };
+    window.addEventListener("dragover", over);
+    window.addEventListener("dragleave", leave);
+    window.addEventListener("drop", drop);
+    return () => {
+      window.removeEventListener("dragover", over);
+      window.removeEventListener("dragleave", leave);
+      window.removeEventListener("drop", drop);
+    };
+  }, [choose]);
+
+  useEffect(() => () => request.current?.abort(), []);
+
+  useEffect(() => {
+    if (!shown.photo.startsWith("blob:")) return;
+    return () => URL.revokeObjectURL(shown.photo);
+  }, [shown.photo]);
+
+  useEffect(() => {
+    setIsSlow(false);
+    if (!isWaiting) return;
+    const timer = setTimeout(() => setIsSlow(true), SLOW_AFTER);
+    return () => clearTimeout(timer);
+  }, [isWaiting, shown.photo]);
+
+  const handleFile = (event: ChangeEvent<HTMLInputElement>) => {
+    choose(event.target.files?.[0]);
+    event.target.value = ""; // so that the same file can be chosen again
+  };
+
+  const { result, sample, problem, file } = shown;
 
   return (
-    <div className="flex flex-col min-h-screen">
-      {/* Hero Section */}
-      <section className="hero-gradient py-20 px-6 rounded-b-3xl">
-        <div className="container mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
-                Retinal Disease Screening
-                <span className="text-primary-foreground"> Using Deep Learning</span>
-              </h1>
-              <p className="text-xl text-white font-medium mb-8 leading-relaxed">
-                A screening prototype for five classes of retinal photo, with
-                <span className="font-bold text-primary-foreground"> 95.1% accuracy</span> on 473 test
-                images. Not for clinical use.
-              </p>
-            </div>
-            <div className="flex justify-center lg:col-span-1">
-              <img
-                src="/hero-illustration.svg"
-                alt="Retinal AI Analysis Illustration"
-                className="rounded-2xl shadow-2xl max-w-full h-auto transform rotate-3 object-cover"
-                style={{ maxHeight: "400px", width: "100%" }}
-              />
-            </div>
-          </div>
+    <div className="page">
+      <div className="flex flex-col gap-4 py-6 md:flex-row md:items-end md:justify-between">
+        <div className="max-w-[42rem]">
+          <h1 className="text-title font-semibold">Check a retinal photo</h1>
+          <p className="mt-2">
+            It looks for cataract, ARMD, diabetic retinopathy and glaucoma, and says "Unsure" when no score is high
+            enough. A student prototype, not for clinical use.
+          </p>
         </div>
-      </section>
-
-      {/* Features Section */}
-      <section className="py-20 px-6 bg-gradient-to-br from-background via-accent to-background">
-        <div className="container mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold mb-4 text-primary">What It Does</h2>
-            <div className="h-1 w-20 bg-gradient-to-r from-primary to-secondary mx-auto mb-6"></div>
-            <p className="text-lg text-foreground/80 max-w-2xl mx-auto font-medium">
-              A deep-learning model that suggests which retinal condition a photo looks most like.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {features.map((feature, index) => (
-              <Card key={index} className="border-none hover:shadow-xl transition-all duration-500 card-hover">
-                <CardContent className="p-6 text-center">
-                  <div className="flex justify-center">
-                    <div className="text-accent-foreground">{feature.icon}</div>
-                  </div>
-                  <h3 className="font-bold text-lg mb-2">{feature.title}</h3>
-                  <p className="text-gray-600">{feature.description}</p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+        <div className="md:text-right">
+          <label className="button w-full focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-data md:w-auto">
+            Choose your photo
+            <input type="file" accept="image/*" onChange={handleFile} className="sr-only" aria-describedby="file-rules" />
+          </label>
+          <p id="file-rules" className="mt-2 text-sm text-muted">Or drop it anywhere here. JPG or PNG, up to 10 MB. It isn't kept.</p>
         </div>
-      </section>
+      </div>
 
-      {/* How It Works Section */}
-      <section className="py-20 px-6 bg-white">
-        <div className="container mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold mb-4 text-primary">How It Works</h2>
-            <div className="h-1 w-20 bg-gradient-to-r from-primary to-secondary mx-auto mb-6"></div>
-            <p className="text-gray-600 max-w-2xl mx-auto">
-              From photo to result in three steps.
-            </p>
-          </div>
+      <p role="alert" className={refused ? "mb-4 font-medium text-wrong" : "sr-only"}>{refused}</p>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="bg-white border border-gray-200 p-8 rounded-xl text-center transform hover:scale-105 transition-all duration-300 shadow-lg">
-              <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-6">
-                <span className="text-white font-bold text-2xl">1</span>
-              </div>
-              <h3 className="font-bold text-xl mb-3 text-gray-900">Upload Your Scan</h3>
-              <p className="text-gray-700">
-                Choose a retinal (fundus) photo of up to 10 MB.
-              </p>
-            </div>
-            
-            <div className="bg-white border border-gray-200 p-8 rounded-xl text-center transform hover:scale-105 transition-all duration-300 shadow-lg">
-              <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-6">
-                <span className="text-white font-bold text-2xl">2</span>
-              </div>
-              <h3 className="font-bold text-xl mb-3 text-gray-900">AI Analysis</h3>
-              <p className="text-gray-700">
-                A ResNet50 model scores the photo for four conditions and Normal.
-              </p>
-            </div>
-            
-            <div className="bg-white border border-gray-200 p-8 rounded-xl text-center transform hover:scale-105 transition-all duration-300 shadow-lg">
-              <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-6">
-                <span className="text-white font-bold text-2xl">3</span>
-              </div>
-              <h3 className="font-bold text-xl mb-3 text-gray-900">See the Scores</h3>
-              <p className="text-gray-700">
-                See the predicted condition and the score of every class.
-              </p>
-            </div>
-          </div>
-          
-          <div className="text-center mt-12">
-            <Button 
-              asChild 
-              className="bg-white hover:bg-primary text-primary hover:text-white font-medium px-8 py-6 text-lg rounded-full"
-            >
-              <Link to="/diagnosis" className="flex items-center gap-2">
-                Try It Now <ArrowRight className="h-5 w-5" />
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section with white background */}
-      <section className="py-20 px-6 bg-white">
-        <div className="container mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <h2 className="text-3xl font-bold mb-4 text-primary">Try the Prototype</h2>
-              <div className="h-1 w-20 bg-gradient-to-r from-primary to-secondary mb-6"></div>
-              <p className="text-lg mb-8 text-gray-600">
-                Upload a sample retinal photo and see how the model scores it. For a question about your own 
-                eyes, see an eye specialist.
-              </p>
-              <Button 
-                variant="secondary" 
-                asChild
-                className="bg-primary text-white hover:bg-primary/90 px-8 py-6 text-lg rounded-full"
+      <section aria-labelledby="samples">
+        <h2 id="samples" className="text-sm text-muted">Or try a sample: a photo the model never trained on, with its doctors' label</h2>
+        <ul className="-mx-4 mt-2 flex gap-2 overflow-x-auto px-4 pb-3 pt-1 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 lg:grid-cols-6">
+          {SAMPLES.map((item) => (
+            <li key={item.id} className="w-[44%] shrink-0 sm:w-auto">
+              <button
+                type="button"
+                aria-pressed={item.id === sample?.id}
+                onClick={() => show(showSample(item))}
+                className={`flex h-full w-full items-center gap-3 rounded-md border p-2 text-left text-sm transition-colors ${
+                  item.id === sample?.id ? "border-ink bg-raised" : "border-line bg-surface hover:border-control"
+                }`}
               >
-                <Link to="/diagnosis" className="flex items-center gap-2">
-                  Open the Screening Page <ArrowRight className="h-5 w-5" />
-                </Link>
-              </Button>
+                <img src={item.thumbnail} alt="" width="48" height="48" className="h-12 w-12 shrink-0 rounded-sm bg-viewer object-contain" />
+                <span>
+                  <span className="block font-medium leading-tight">{item.label}</span>
+                  <span className={item.outcome === "Missed" ? "text-wrong" : "text-muted"}>{item.outcome}</span>
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <div ref={viewer} className="mt-3 grid gap-4 lg:grid-cols-[1.8fr_1fr]">
+        <div className="relative grid grid-cols-2 content-center gap-3 rounded-lg bg-viewer p-3 text-white sm:gap-4 sm:p-5">
+          <figure>
+            <div className="flex aspect-square items-center justify-center">
+              {hasPreview ? (
+                <img
+                  src={shown.photo}
+                  alt={sample ? `Retinal photo labelled ${sample.label}` : "Your photo"}
+                  onError={() => setHasPreview(false)}
+                  className="h-full w-full object-contain"
+                />
+              ) : (
+                <p className="max-w-[80%] text-center text-sm">Your browser can't show this type of picture.</p>
+              )}
             </div>
-            <div className="max-w-md mx-auto lg:mx-0 lg:ml-auto">
-              <div className="bg-gradient-to-br from-background via-accent to-background p-6 rounded-xl shadow-xl">
-                <h3 className="font-bold text-xl mb-4">About the Model</h3>
-                <ul className="space-y-3">
-                  <li className="flex items-start">
-                    <CheckCircle className="h-5 w-5 text-green-500 mr-2 mt-1 flex-shrink-0" />
-                    <span>ResNet50 with transfer learning, trained in 2025.</span>
-                  </li>
-                  <li className="flex items-start">
-                    <CheckCircle className="h-5 w-5 text-green-500 mr-2 mt-1 flex-shrink-0" />
-                    <span>Trained on about 14,000 public retinal images.</span>
-                  </li>
-                  <li className="flex items-start">
-                    <CheckCircle className="h-5 w-5 text-green-500 mr-2 mt-1 flex-shrink-0" />
-                    <span>450 of 473 test images were classified correctly (95.1%).</span>
-                  </li>
-                </ul>
-              </div>
+            <figcaption className="mt-3 text-sm">{sample ? "Sample photo" : "Your photo"}</figcaption>
+          </figure>
+          <figure>
+            <div className="flex aspect-square items-center justify-center">
+              {result?.heatmap ? (
+                <img src={result.heatmap} alt={`The photo, with the parts that raised the score for ${result.prediction} in red`} className="h-full w-full object-contain" />
+              ) : (
+                <p className="max-w-[80%] text-center text-sm sm:text-base">
+                  {isWaiting && "Checking the photo…"}
+                  {result?.prediction === UNSURE && "No heatmap: it is drawn only when the model gives an answer."}
+                  {result?.prediction === NOT_AN_EYE && "No heatmap: the photo was not accepted."}
+                </p>
+              )}
             </div>
-          </div>
+            <figcaption className="mt-3 text-sm">
+              {result?.heatmap ? "Red raised the score. It isn't a map of disease." : "Heatmap"}
+            </figcaption>
+          </figure>
+          {isDragging && (
+            <div className="absolute inset-0 flex items-center justify-center rounded-lg border-2 border-dashed border-white bg-viewer text-lg font-medium">
+              Drop the photo to check it
+            </div>
+          )}
         </div>
+
+        <section aria-label="Answer" className="panel p-5">
+          <div aria-live="polite">
+            {isWaiting && (
+              <>
+                <h2 className="text-title font-semibold">Checking…</h2>
+                <p className="mt-2">
+                  {isSlow
+                    ? "The server sleeps when nobody uses it. Waking it takes about a minute, and the next photo will be quick."
+                    : "This usually takes a few seconds."}
+                </p>
+              </>
+            )}
+            {problem && (
+              <>
+                <h2 className="text-title font-semibold">No answer</h2>
+                <p className="mt-2">{problem}</p>
+              </>
+            )}
+            {result && <Answer result={result} comparison={sample?.comparison} />}
+          </div>
+          {problem && file && (
+            <button type="button" className="button mt-4" onClick={() => check(file, URL.createObjectURL(file))}>
+              Try again
+            </button>
+          )}
+          {result && result.prediction !== NOT_AN_EYE && (
+            <div className="mt-5 border-t border-line pt-4">
+              <Scores result={result} />
+            </div>
+          )}
+        </section>
+      </div>
+
+      <section aria-labelledby="how-often" className="mt-16">
+        <h2 id="how-often" className="text-title font-semibold">How often it is right</h2>
+        <p className="mb-5 mt-2 max-w-[42rem]">
+          Six samples prove little. These are the results on 10,509 test photos.{" "}
+          <Link to="/about" className="link">See where it goes wrong</Link>
+        </p>
+        <TestResults />
       </section>
     </div>
   );
 };
 
 export default Home;
-
