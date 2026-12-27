@@ -6,7 +6,7 @@ import TestResults from "@/components/TestResults";
 import { SAMPLES, type Sample } from "@/utils/samples";
 import { fileProblem, NOT_AN_EYE, requestPrediction, UNSURE, type Prediction } from "@/utils/screening";
 
-const SLOW_AFTER = 5_000;
+const SLOW_AFTER = 30_000; // longer than an answer takes when the server is awake
 
 interface Shown {
   photo: string;
@@ -199,8 +199,8 @@ const Home = () => {
                 <h2 className="text-title font-semibold">Checking…</h2>
                 <p className="mt-2">
                   {isSlow
-                    ? "The server sleeps when nobody uses it. Waking it takes about a minute, and the next photo will be quick."
-                    : "This usually takes a few seconds."}
+                    ? "The server sleeps when nobody uses it. Waking it takes about a minute, and the next photo will be quicker."
+                    : "This takes up to half a minute: the model runs on a small free server."}
                 </p>
               </>
             )}

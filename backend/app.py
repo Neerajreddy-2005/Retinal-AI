@@ -30,7 +30,10 @@ FORMATS = ('JPEG', 'PNG', 'WEBP', 'BMP', 'TIFF', 'GIF')
 NOT_AN_EYE = 'Not an eye photo'
 UNSURE = 'Unsure'
 
-session = onnxruntime.InferenceSession(str(HERE / 'model.onnx'), providers=['CPUExecutionProvider'])
+# The free server has a small part of one processor: more threads would only spend it waiting for each other.
+options = onnxruntime.SessionOptions()
+options.intra_op_num_threads = 1
+session = onnxruntime.InferenceSession(str(HERE / 'model.onnx'), options, providers=['CPUExecutionProvider'])
 # Opening a photo and scoring it both take turns, so that several uploads at once don't use up the server's memory.
 work_lock = Lock()
 
