@@ -17,7 +17,8 @@ app = Flask(__name__)
 app.config['MAX_CONTENT_LENGTH'] = 10 * 1024 * 1024  # 10 MB, the limit shown on the upload page
 CORS(app)
 
-# A small file can unpack into a huge picture and use up the server's memory: Pillow refuses twice this many pixels.
+# A small file can unpack into a huge picture and use up the server's memory. Pillow refuses twice this many pixels
+# before opening it, and open_photo refuses more than this many after shrinking.
 Image.MAX_IMAGE_PIXELS = 25_000_000
 
 # Taken from the training report: a new model.onnx needs its own classes, picture size and limits here.
@@ -47,6 +48,22 @@ def longest_block(counts):
     return max(np.split(kept, np.flatnonzero(np.diff(kept) > 1) + 1), key=len)
 
 
+def open_photo(data):
+    """Opens a photo, and shrinks a large one straight away so that preparing it needs far less memory.
+
+    It stays at least four times as large as the picture the model sees.
+    """
+    enough = 4 * PICTURE_SIZE
+    image = Image.open(io.BytesIO(data), formats=FORMATS)
+    image.draft(None, (enough, enough))  # a JPEG can be read at a half, a quarter or an eighth of its size
+    if image.width * image.height > Image.MAX_IMAGE_PIXELS:
+        raise Image.DecompressionBombError
+    factor = min(image.size) // enough
+    if factor > 1:
+        image = (image if image.mode == 'RGB' else image.convert('RGB')).reduce(factor)
+    return image
+
+
 def eye_circle(size):
     """A mask of the round part of the picture, where the eye is."""
     circle = Image.new('L', size, 0)
@@ -59,7 +76,8 @@ def prepare(image):
 
     Text printed by the camera doesn't count as part of the eye: it is too short, or a dark gap separates it from the eye.
     """
-    image = image.convert('RGB')  # PNGs can have 1 or 4 channels
+    if image.mode != 'RGB':  # PNGs can have 1 or 4 channels
+        image = image.convert('RGB')
     bright = np.asarray(image.convert('L')) > 10
     rows, columns = (longest_block(n) for n in (bright.sum(axis=1), bright.sum(axis=0)))
     if len(rows) >= 2 and len(columns) >= 2:
@@ -104,8 +122,10 @@ def predict():
 
     try:
         with work_lock:
-            picture = prepare(Image.open(io.BytesIO(request.files['image'].read()), formats=FORMATS))
-    except (OSError, SyntaxError, ValueError, Image.DecompressionBombError):
+            picture = prepare(open_photo(request.files['image'].read()))
+    except Image.DecompressionBombError:
+        return jsonify({'error': 'The image has too many pixels'}), 413
+    except (OSError, SyntaxError, ValueError):
         return jsonify({'error': 'The file is not an image that can be read'}), 400
 
     try:

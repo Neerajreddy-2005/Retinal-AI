@@ -59,7 +59,22 @@ class Predict(unittest.TestCase):
                 self.assertEqual(send(data).status_code, 400)
 
     def test_a_picture_with_too_many_pixels_is_refused(self):
-        self.assertEqual(send(picture("1", (8000, 8000))).status_code, 400)
+        for size in ((8000, 8000), (5100, 5100)):
+            with self.subTest(size):
+                self.assertEqual(send(picture("1", size)).status_code, 413)
+
+    def test_a_large_photo_is_opened_smaller_and_gets_the_same_answer(self):
+        photo = Image.open(save_samples.SAMPLES / "armd.jpg")
+        answers = []
+        for size, kind in ((1600, "JPEG"), (6400, "JPEG"), (4800, "PNG")):
+            data = io.BytesIO()
+            photo.resize((size, size)).save(data, kind, compress_level=1)
+            self.assertLessEqual(api.open_photo(data.getvalue()).width, 1600)
+            with mock.patch.dict(api.app.config, MAX_CONTENT_LENGTH=None):
+                answers.append(send(data.getvalue()).get_json())
+        for large in answers[1:]:
+            self.assertEqual(large["prediction"], "ARMD")
+            self.assertAlmostEqual(large["confidence"]["ARMD"], answers[0]["confidence"]["ARMD"], delta=0.02)
 
     def test_a_file_over_10_mb_is_refused(self):
         self.assertEqual(send(b"0" * (10 * 1024 * 1024 + 1)).status_code, 413)
