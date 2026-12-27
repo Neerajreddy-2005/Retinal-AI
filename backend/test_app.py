@@ -1,12 +1,16 @@
 """Tests for the prediction API, with the real model. Run from backend/: python -m unittest test_app -v"""
+import base64
 import io
+import json
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from unittest import mock
 
-from PIL import Image
+import numpy as np
+from PIL import Image, ImageDraw
 
 import app as api
+import save_samples
 
 
 def picture(mode="RGB", size=(300, 300), kind="PNG"):
@@ -19,9 +23,21 @@ def send(data, name="eye.png"):
     return api.app.test_client().post("/predict", data={"image": (io.BytesIO(data), name)})
 
 
+class Samples(unittest.TestCase):
+    def test_the_saved_answers_on_the_website_are_still_this_models_answers(self):
+        saved = json.loads(save_samples.ANSWERS.read_text(encoding="utf-8"))
+        self.assertEqual(list(saved), save_samples.NAMES)
+        for name, old in saved.items():
+            with self.subTest(sample=name):
+                new = save_samples.answer(name)
+                self.assertEqual(new["prediction"], old["prediction"])
+                for label, score in new["confidence"].items():
+                    self.assertAlmostEqual(score, old["confidence"][label], places=2)
+
+
 class Predict(unittest.TestCase):
-    def test_every_picture_type_gets_five_scores(self):
-        for mode, kind in (("RGB", "PNG"), ("RGBA", "PNG"), ("L", "PNG"), ("P", "PNG"), ("RGB", "JPEG")):
+    def test_every_picture_type_gets_a_score_for_each_class(self):
+        for mode, kind in (("RGB", "PNG"), ("RGBA", "PNG"), ("L", "PNG"), ("P", "PNG"), ("RGB", "JPEG"), ("RGB", "MPO"), ("RGB", "WEBP"), ("RGB", "TIFF")):
             with self.subTest(mode=mode, kind=kind):
                 response = send(picture(mode, kind=kind))
                 self.assertEqual(response.status_code, 200)
@@ -38,7 +54,7 @@ class Predict(unittest.TestCase):
         self.assertEqual(api.app.test_client().post("/predict").status_code, 400)
 
     def test_files_that_are_not_readable_pictures_are_refused(self):
-        for data in (b"", b"not a picture", picture()[:60]):
+        for data in (b"", b"not a picture", picture()[:60], picture(kind="EPS")):
             with self.subTest(data=data[:10]):
                 self.assertEqual(send(data).status_code, 400)
 
@@ -49,11 +65,85 @@ class Predict(unittest.TestCase):
         self.assertEqual(send(b"0" * (10 * 1024 * 1024 + 1)).status_code, 413)
 
     def test_internal_errors_are_not_shown(self):
-        with mock.patch.object(api, "interpreter") as broken:
-            broken.invoke.side_effect = RuntimeError("secret path")
+        with mock.patch.object(api, "session") as broken:
+            broken.run.side_effect = RuntimeError("secret path")
             response = send(picture())
         self.assertEqual(response.status_code, 500)
         self.assertNotIn("secret", response.get_data(as_text=True))
+
+    def test_pictures_that_are_not_eyes_are_refused(self):
+        page = Image.new("RGB", (400, 500), "white")
+        for y in range(20, 480, 20):
+            ImageDraw.Draw(page).text((20, y), "An ordinary page of text, not a retina", fill="black")
+        noise = Image.fromarray(np.random.default_rng(1).integers(0, 256, (300, 300, 3), dtype=np.uint8))
+        for name, image in (("page", page), ("noise", noise), ("plain", Image.new("RGB", (300, 300), "orange"))):
+            with self.subTest(name):
+                data = io.BytesIO()
+                image.save(data, "PNG")
+                answer = send(data.getvalue()).get_json()
+                self.assertEqual(answer["prediction"], api.NOT_AN_EYE)
+                self.assertIsNone(answer["heatmap"])
+
+
+class Prepare(unittest.TestCase):
+    """The eye fills the picture, whatever surrounds it."""
+
+    def eye(self, size=(900, 600), text=False):
+        image = Image.new("RGB", size)
+        ImageDraw.Draw(image).ellipse((250, 100, 650, 500), fill=(200, 90, 40))
+        if text:
+            ImageDraw.Draw(image).text((5, 5), "Date: 2026-12-27 10:16:39", fill="white")
+        return image
+
+    def test_text_printed_by_the_camera_does_not_shrink_the_eye(self):
+        np.testing.assert_array_equal(np.asarray(api.prepare(self.eye(text=True))), np.asarray(api.prepare(self.eye())))
+
+    def test_corners_are_black_and_the_middle_is_kept(self):
+        pixels = np.asarray(api.prepare(Image.new("RGB", (500, 300), "orange")))
+        self.assertEqual(pixels[[0, 0, -1, -1], [0, -1, 0, -1]].max(), 0)
+        self.assertEqual(tuple(pixels[160, 160]), (255, 165, 0))
+
+    def test_black_and_very_small_or_narrow_pictures_work(self):
+        for image in (Image.new("RGB", (300, 300)), Image.new("RGB", (1, 1), "white"), Image.new("RGB", (3000, 2), "white")):
+            with self.subTest(image.size):
+                self.assertEqual(api.prepare(image).size, (api.PICTURE_SIZE,) * 2)
+
+
+class Answer(unittest.TestCase):
+    """What is answered for given scores, with the model replaced."""
+
+    def answer(self, label, score):
+        others = (1 - score) / (len(api.CLASS_LABELS) - 1)
+        scores = np.array([score if name == label else others for name in api.CLASS_LABELS])
+        maps = np.zeros((len(api.CLASS_LABELS), 10, 10), dtype=np.float32)
+        maps[:, 0, 0] = 5  # the black corner
+        maps[:, 3, 2] = 1
+        with mock.patch.object(api, "run_model", return_value=(scores, maps)):
+            return send(picture()).get_json()
+
+    def setUp(self):
+        limits = mock.patch.object(api, "LIMITS", {"Normal": 0.7, "condition": 0.8})
+        limits.start()
+        self.addCleanup(limits.stop)
+
+    def test_normal_and_the_conditions_have_their_own_limit(self):
+        for label, limit in (("Normal", 0.7), ("Glaucoma", 0.8), ("Other condition", 0.8)):
+            with self.subTest(label):
+                self.assertEqual(self.answer(label, limit)["prediction"], label)
+                unsure = self.answer(label, limit - 0.01)
+                self.assertEqual(unsure["prediction"], api.UNSURE)
+                self.assertIsNone(unsure["heatmap"])
+
+    def test_not_an_eye_photo_needs_no_limit(self):
+        self.assertEqual(self.answer(api.NOT_AN_EYE, 0.4)["prediction"], api.NOT_AN_EYE)
+
+    def test_heatmap_is_red_where_the_score_came_from_but_not_in_the_black_corners(self):
+        kind, data = self.answer("Glaucoma", 0.9)["heatmap"].split(",")
+        self.assertEqual(kind, "data:image/jpeg;base64")
+        pixels = np.asarray(Image.open(io.BytesIO(base64.b64decode(data))))
+        self.assertGreater(pixels[134, 96, 0], 100)
+        self.assertLess(pixels[5, 5, 0], 20)
+        self.assertLess(pixels[-5, -5, 0], 20)
 
 
 if __name__ == "__main__":

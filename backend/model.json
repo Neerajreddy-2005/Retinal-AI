@@ -1,0 +1,16 @@
+{
+  "classes": [
+    "ARMD",
+    "Cataract",
+    "Diabetic Retinopathy",
+    "Glaucoma",
+    "Normal",
+    "Not an eye photo",
+    "Other condition"
+  ],
+  "picture_size": 384,
+  "limits": {
+    "Normal": 0.69,
+    "condition": 0.89
+  }
+}

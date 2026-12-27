@@ -1,11 +1,17 @@
-from flask import Flask, request, jsonify
-from flask_cors import CORS
-import tensorflow as tf
-import numpy as np
-from PIL import Image
+import base64
 import io
+import json
 import os
+from pathlib import Path
 from threading import Lock
+
+import numpy as np
+import onnxruntime
+from flask import Flask, jsonify, request
+from flask_cors import CORS
+from PIL import Image, ImageChops, ImageDraw
+
+HERE = Path(__file__).parent
 
 app = Flask(__name__)
 app.config['MAX_CONTENT_LENGTH'] = 10 * 1024 * 1024  # 10 MB, the limit shown on the upload page
@@ -14,83 +20,107 @@ CORS(app)
 # A small file can unpack into a huge picture and use up the server's memory: Pillow refuses twice this many pixels.
 Image.MAX_IMAGE_PIXELS = 25_000_000
 
-# Load the TFLite model
-interpreter = tf.lite.Interpreter(model_path='model.tflite')
-interpreter.allocate_tensors()
-# One interpreter serves every request and can't run twice at once, so requests take turns.
-model_lock = Lock()
+# Taken from the training report: a new model.onnx needs its own classes, picture size and limits here.
+settings = json.loads((HERE / 'model.json').read_text(encoding='utf-8'))
+CLASS_LABELS = settings['classes']
+PICTURE_SIZE = settings['picture_size']
+LIMITS = settings['limits']  # the score an answer needs: 'Normal' has its own, 'condition' is for every other eye answer
+# Pillow can open many more, some through outside programs: an upload has no use for them.
+FORMATS = ('JPEG', 'PNG', 'WEBP', 'BMP', 'TIFF', 'GIF')
+NOT_AN_EYE = 'Not an eye photo'
+UNSURE = 'Unsure'
 
-# Get input and output details
-input_details = interpreter.get_input_details()
-output_details = interpreter.get_output_details()
+session = onnxruntime.InferenceSession(str(HERE / 'model.onnx'), providers=['CPUExecutionProvider'])
+# Opening a photo and scoring it both take turns, so that several uploads at once don't use up the server's memory.
+work_lock = Lock()
 
-# Define the class labels
-CLASS_LABELS = ['ARMD', 'Cataract', 'Diabetic Retinopathy', 'Glaucoma', 'Normal']
+MEAN = np.array([0.485, 0.456, 0.406], dtype=np.float32)
+STD = np.array([0.229, 0.224, 0.225], dtype=np.float32)
 
-def preprocess_image(image_bytes):
-    # Convert bytes to PIL Image
-    img = Image.open(io.BytesIO(image_bytes)).convert('RGB')  # the model needs 3 channels: PNGs can have 1 or 4
-    
-    # Resize image to match model input size (224x224)
-    img = img.resize((224, 224))
-    
-    # Convert to numpy array and normalize
-    img_array = np.array(img, dtype=np.float32) / 255.0
-    
-    # Add batch dimension
-    img_array = np.expand_dims(img_array, axis=0)
-    
-    return img_array
+
+def longest_block(counts):
+    """The longest unbroken run of rows (or columns) with at least 15% of the bright pixels of the fullest one."""
+    kept = np.flatnonzero(counts > 0.15 * counts.max())
+    return max(np.split(kept, np.flatnonzero(np.diff(kept) > 1) + 1), key=len)
+
+
+def eye_circle(size):
+    """A mask of the round part of the picture, where the eye is."""
+    circle = Image.new('L', size, 0)
+    ImageDraw.Draw(circle).ellipse((0, 0, size[0] - 1, size[1] - 1), fill=255)
+    return circle
+
+
+def prepare(image):
+    """Cuts off the black border, resizes and blackens the corners. training/train.py must do exactly the same.
+
+    Text printed by the camera doesn't count as part of the eye: it is too short, or a dark gap separates it from the eye.
+    """
+    image = image.convert('RGB')  # PNGs can have 1 or 4 channels
+    bright = np.asarray(image.convert('L')) > 10
+    rows, columns = (longest_block(n) for n in (bright.sum(axis=1), bright.sum(axis=0)))
+    if len(rows) >= 2 and len(columns) >= 2:
+        image = image.crop((columns[0], rows[0], columns[-1] + 1, rows[-1] + 1))
+    image = image.resize((PICTURE_SIZE, PICTURE_SIZE), Image.Resampling.BILINEAR)
+    return Image.composite(image, Image.new('RGB', image.size), eye_circle(image.size))
+
+
+def run_model(picture):
+    """The score of every class (adding up to 1) and, for every class, the map of where its score came from."""
+    pixels = (np.asarray(picture, dtype=np.float32) / 255 - MEAN) / STD
+    with work_lock:
+        scores, maps = session.run(None, {'photo': pixels.transpose(2, 0, 1)[None]})
+    exponent = np.exp(scores[0] - scores[0].max())
+    return exponent / exponent.sum(), maps[0]
+
+
+def draw_heatmap(picture, class_map):
+    """The photo with the parts that raised the score in red, as a data URL.
+
+    The blackened corners raise the score of every photo and say nothing about it, so they are left out.
+    """
+    inside = np.asarray(eye_circle(class_map.shape[::-1])) > 0
+    strength = np.maximum(class_map, 0) * inside
+    strength = strength / max(float(strength.max()), 1e-6)
+    mask = Image.fromarray((strength * 160).astype(np.uint8)).resize(picture.size, Image.Resampling.BICUBIC)
+    mask = ImageChops.multiply(mask, eye_circle(picture.size))
+    data = io.BytesIO()
+    Image.composite(Image.new('RGB', picture.size, (255, 0, 0)), picture, mask).save(data, 'JPEG', quality=85)
+    return 'data:image/jpeg;base64,' + base64.b64encode(data.getvalue()).decode()
+
 
 @app.errorhandler(413)
 def file_too_large(error):
     return jsonify({'error': 'The image is larger than 10 MB'}), 413
 
+
 @app.route('/predict', methods=['POST'])
 def predict():
-    # Check if image file is present in request
     if 'image' not in request.files:
         return jsonify({'error': 'No image file provided'}), 400
 
-    # Get the image file
-    image_file = request.files['image']
-
-    # Preprocess the image
     try:
-        processed_image = preprocess_image(image_file.read())
+        with work_lock:
+            picture = prepare(Image.open(io.BytesIO(request.files['image'].read()), formats=FORMATS))
     except (OSError, SyntaxError, ValueError, Image.DecompressionBombError):
         return jsonify({'error': 'The file is not an image that can be read'}), 400
 
     try:
-        with model_lock:
-            # Set the input tensor
-            interpreter.set_tensor(input_details[0]['index'], processed_image)
-            
-            # Run inference
-            interpreter.invoke()
-            
-            # Get the output tensor
-            predictions = interpreter.get_tensor(output_details[0]['index'])[0]
-        
-        # Get the predicted class and confidence scores
-        predicted_class = CLASS_LABELS[np.argmax(predictions)]
-        confidence_scores = {
-            label: float(score) for label, score in zip(CLASS_LABELS, predictions)
-        }
-        
-        # Prepare response
-        response = {
-            'prediction': predicted_class,
-            'confidence': confidence_scores,
-            'filename': image_file.filename
-        }
-        
-        return jsonify(response)
-    
+        scores, maps = run_model(picture)
+        best = int(np.argmax(scores))
+        prediction = CLASS_LABELS[best]
+        if prediction != NOT_AN_EYE and scores[best] < LIMITS.get(prediction, LIMITS['condition']):
+            prediction = UNSURE
+        return jsonify({
+            'prediction': prediction,
+            'confidence': {label: float(score) for label, score in zip(CLASS_LABELS, scores)},
+            'heatmap': None if prediction in (NOT_AN_EYE, UNSURE) else draw_heatmap(picture, maps[best]),
+        })
     except Exception:
         app.logger.exception('Prediction failed')
         return jsonify({'error': 'The image could not be analysed'}), 500
 
+
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5005))
-    app.run(host="0.0.0.0", port=port) 
+    app.run(host="0.0.0.0", port=port)
