@@ -1,0 +1,26 @@
+{
+  "id": "rajareddy10/retinal-ai-training-v4-fixed",
+  "title": "retinal ai training v4 fixed",
+  "code_file": "train.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_internet": "true",
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [
+    "andrewmvd/retinal-disease-classification",
+    "mariaherrerot/aptos2019",
+    "deathtrooper/multichannel-glaucoma-benchmark-dataset",
+    "mahin661/eye-disease-classification-fundus-image-dataset",
+    "mohamedbounechada/fives-a-fundus-image",
+    "linchundan/fundusimage1000",
+    "jr2ngb/cataractdataset",
+    "nilesh2042/hillel-yaffe-glaucoma-dataset-hygd-images",
+    "mariaherrerot/idrid-dataset",
+    "rajareddy10/retinal-ai-new-photos"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
