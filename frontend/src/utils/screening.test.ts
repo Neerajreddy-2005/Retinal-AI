@@ -36,7 +36,7 @@ test("a good answer comes back unchanged", async () => {
 });
 
 test("each failure has its own message", async () => {
-  for (const [status, message] of [[400, /couldn't read/], [413, /25 megapixels/], [500, /couldn't check/], [502, /couldn't check/]] as const) {
+  for (const [status, message] of [[400, /couldn't read/], [413, /12 megapixels/], [429, /Wait a minute/], [500, /couldn't check/], [502, /couldn't check/]] as const) {
     serverAnswers(async () => new Response("secret", { status }));
     await assert.rejects(ask, message);
   }

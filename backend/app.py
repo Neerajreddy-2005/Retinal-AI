@@ -2,6 +2,8 @@ import base64
 import io
 import json
 import os
+import time
+from collections import deque
 from pathlib import Path
 from threading import Lock
 
@@ -10,6 +12,7 @@ import onnxruntime
 from flask import Flask, jsonify, request
 from flask_cors import CORS
 from PIL import Image, ImageChops, ImageDraw
+from waitress import serve
 
 HERE = Path(__file__).parent
 
@@ -20,6 +23,13 @@ CORS(app)
 # A small file can unpack into a huge picture and use up the server's memory. Pillow refuses twice this many pixels
 # before opening it, and open_photo refuses more than this many after shrinking.
 Image.MAX_IMAGE_PIXELS = 25_000_000
+# Some kinds of file need two to four times the memory per pixel while they are opened, so fewer pixels are accepted.
+COSTLY_PIXELS = 12_500_000
+WEBP_PIXELS = 8_000_000
+
+UPLOADS_PER_MINUTE = 10  # from one visitor: each keeps the only processor busy for about 5 seconds
+recent_uploads = deque()  # (time, visitor) of the last minute
+recent_lock = Lock()
 
 # Taken from the training report: a new model.onnx needs its own classes, picture size and limits here.
 settings = json.loads((HERE / 'model.json').read_text(encoding='utf-8'))
@@ -48,17 +58,43 @@ def longest_block(counts):
     return max(np.split(kept, np.flatnonzero(np.diff(kept) > 1) + 1), key=len)
 
 
+def too_many_uploads(visitor):
+    """Notes an upload, unless this visitor already sent UPLOADS_PER_MINUTE in the last minute."""
+    now = time.monotonic()
+    with recent_lock:
+        while recent_uploads and recent_uploads[0][0] < now - 60:
+            recent_uploads.popleft()
+        if sum(who == visitor for _, who in recent_uploads) >= UPLOADS_PER_MINUTE:
+            return True
+        recent_uploads.append((now, visitor))
+        return False
+
+
+def pixel_limit(image):
+    """How many pixels a file may have, from what opening its kind costs."""
+    if image.format == 'WEBP':
+        return WEBP_PIXELS
+    if image.format == 'TIFF' or image.info.get('progressive') or image.mode not in ('RGB', 'L', 'P', '1'):
+        return COSTLY_PIXELS
+    return None  # a plain JPEG is first read smaller, then compared with Pillow's own limit
+
+
 def open_photo(data):
     """Opens a photo, and shrinks a large one straight away so that preparing it needs far less memory.
 
-    It stays at least four times as large as the picture the model sees.
+    It stays at least four times as large as the picture the model sees, except for a very large, long and narrow one.
     """
     enough = 4 * PICTURE_SIZE
     image = Image.open(io.BytesIO(data), formats=FORMATS)
+    limit = pixel_limit(image)
+    if limit and image.width * image.height > limit:
+        raise Image.DecompressionBombError
     image.draft(None, (enough, enough))  # a JPEG can be read at a half, a quarter or an eighth of its size
     if image.width * image.height > Image.MAX_IMAGE_PIXELS:
         raise Image.DecompressionBombError
     factor = min(image.size) // enough
+    if image.width * image.height > COSTLY_PIXELS:
+        factor = max(factor, 2)
     if factor > 1:
         image = (image if image.mode == 'RGB' else image.convert('RGB')).reduce(factor)
     return image
@@ -117,6 +153,9 @@ def file_too_large(error):
 
 @app.route('/predict', methods=['POST'])
 def predict():
+    # Cloudflare, in front of Render, sets this header itself, so a visitor can't make one up.
+    if too_many_uploads(request.headers.get('CF-Connecting-IP', request.remote_addr)):
+        return jsonify({'error': 'Too many photos in one minute'}), 429
     if 'image' not in request.files:
         return jsonify({'error': 'No image file provided'}), 400
 
@@ -146,4 +185,5 @@ def predict():
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5005))
-    app.run(host="0.0.0.0", port=port)
+    # Uploads wait for each other in work_lock: with enough threads, the server still answers Render's health checks.
+    serve(app, host="0.0.0.0", port=port, threads=16, ident=None)

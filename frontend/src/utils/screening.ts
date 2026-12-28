@@ -29,7 +29,8 @@ export const fileProblem = (file: { type: string; size: number }) => {
 
 const PROBLEMS: Record<number, string> = {
   400: "The server couldn't read that file as a picture. Try a JPG or PNG photo.",
-  413: "That photo is too large. Choose one of up to 10 MB and 25 megapixels.",
+  413: "That photo is too large. Save it as a smaller JPG, up to 10 MB and 12 megapixels.",
+  429: "That was a lot of photos in one minute. Wait a minute, then try again.",
 };
 
 /** Asks the server for an answer. Every error it throws has a message that can be shown to the visitor. */

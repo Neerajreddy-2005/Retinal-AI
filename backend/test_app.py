@@ -12,6 +12,8 @@ from PIL import Image, ImageDraw
 import app as api
 import save_samples
 
+api.UPLOADS_PER_MINUTE = 1000  # these tests are one visitor sending many photos
+
 
 def picture(mode="RGB", size=(300, 300), kind="PNG"):
     data = io.BytesIO()
@@ -62,6 +64,31 @@ class Predict(unittest.TestCase):
         for size in ((8000, 8000), (5100, 5100)):
             with self.subTest(size):
                 self.assertEqual(send(picture("1", size)).status_code, 413)
+
+    def test_files_that_cost_more_memory_have_lower_limits(self):
+        for size, mode, kind, options in (
+            ((3000, 2700), "RGB", "WEBP", {}),
+            ((3600, 3500), "RGB", "JPEG", {"progressive": True}),
+            ((3600, 3500), "RGBA", "PNG", {}),
+            ((3600, 3500), "L", "TIFF", {}),
+        ):
+            with self.subTest(kind=kind, mode=mode):
+                data = io.BytesIO()
+                Image.new(mode, size).save(data, kind, **options)
+                self.assertEqual(send(data.getvalue()).status_code, 413)
+
+    def test_a_long_narrow_photo_is_opened_smaller(self):
+        for kind in ("JPEG", "PNG"):
+            self.assertEqual(api.open_photo(picture("RGB", (3071, 8140), kind)).size, (1536, 4070))
+
+    def test_one_visitor_cannot_keep_the_server_busy(self):
+        api.recent_uploads.clear()
+        post = lambda who: api.app.test_client().post("/predict", headers={"CF-Connecting-IP": who}).status_code
+        with mock.patch.object(api, "UPLOADS_PER_MINUTE", 2), mock.patch.object(api.time, "monotonic", return_value=1000) as clock:
+            self.assertEqual([post("a"), post("a"), post("a"), post("b")], [400, 400, 429, 400])
+            clock.return_value = 1061
+            self.assertEqual(post("a"), 400)
+        api.recent_uploads.clear()
 
     def test_a_large_photo_is_opened_smaller_and_gets_the_same_answer(self):
         photo = Image.open(save_samples.SAMPLES / "armd.jpg")
