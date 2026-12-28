@@ -4,7 +4,7 @@ import { IDRID, KNOWN, NEW, perHundred } from "@/utils/modelResults";
 const TESTS = [
   { ...NEW, name: "Hospitals it had never seen", note: "from eight hospitals and collections, each tested with a model that never trained on it" },
   { ...KNOWN, name: "Hospitals it trained on", note: "that it had never seen, and new patients where the patient is known" },
-  { ...IDRID, name: "IDRiD, never used for any choice", note: "of diabetic retinopathy and normal eyes only" },
+  { ...IDRID, name: "IDRiD, kept for testing only", note: "of diabetic retinopathy and normal eyes only" },
 ];
 
 const PARTS = [

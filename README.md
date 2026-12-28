@@ -4,22 +4,23 @@
 
 | Test | Photos | Right, all photos | Gives an answer | Right when it answers |
 |---|---|---|---|---|
-| New photos from hospitals it trained on | 3,156 | 81.6% (macro-F1 0.761) | 59% | 96% |
-| Eight hospitals and collections it never trained on | 6,898 | **63.0%** (macro-F1 0.565) | 45% | 76% |
-| IDRiD, never used for any choice (only diabetic retinopathy and normal) | 455 | 86.4% | 69% | 98% |
+| New photos from hospitals it trained on | 3,338 | 79.4% (macro-F1 0.738) | 56% | 94% |
+| Eight hospitals and collections it never trained on | 6,888 | **67.6%** (macro-F1 0.600) | 49% | 79% |
+| IDRiD, kept for testing only (only diabetic retinopathy and normal) | 455 | 86.6% | 72% | 97% |
 
 For the other photos it answers "Unsure". The figures for new hospitals come from models trained without them, two hospitals at a time; the website's model has trained on all eight. Everything is in [`training/report.json`](training/report.json).
 
 **Known limits**
-- The figures for hospitals it trained on are probably too high. The "Sylhet" photos are 224-pixel copies of the [Eye Disease Image Dataset](https://doi.org/10.17632/s9bfhswzjb.1). On 37 of its held-back glaucoma photos, the model was right on 20 of the small copies but on only 6 of the full-size photos.
-- At new hospitals it finds 33% of the cataracts, 58% of the glaucoma and 36% of the other conditions.
-- There, about 1 in 10 photos that show a condition still get the answer "Normal" (324 of 3,204).
+- The figures for hospitals it trained on are probably too high. RFMiD, APTOS 2019 and the Eye Disease Image Dataset don't say which photos are of the same patient, so photos of one person can be in both training and testing.
+- The score needed to answer "Normal" was raised by hand from 0.64 to 0.72 after seeing the results, because more eyes with a condition were called normal than before. The shares of photos answered, and right when answered, are therefore slightly optimistic. IDRiD's results were seen by then too. The other figures don't depend on it.
+- At new hospitals it finds 35% of the cataracts, 59% of the glaucoma and 51% of the other conditions.
+- There, about 1 in 14 photos that show a condition still get the answer "Normal" (232 of 3,201). For glaucoma it is 165 of 1,049.
 - A high score doesn't mean it is right. The heatmap shows what raised the score in one of the two models, which can be the edge of the photo rather than the disease. The black corners around the eye raise the score of every photo, so the heatmap leaves them out.
-- 1,012 photos of G1020 were left out of the figures, because the model couldn't separate their glaucoma and normal labels (AUC 0.50). It is right on 38% of them.
-- It refused 1,185 of 1,200 pictures that weren't eye photos.
+- 1,012 photos of G1020 were left out of the figures, because the model couldn't separate their glaucoma and normal labels (AUC 0.50). It is right on 35% of them.
+- It refused 1,182 of 1,200 pictures that weren't eye photos.
 - It has not been tested on patients or compared with doctors.
 
-Compared with an earlier single model on the same four new hospitals (2,752 photos), it is right on 61.0% instead of 50.7%.
+The version before it was right on 63.1% of the same 6,888 photos from new hospitals, and on 86.4% of IDRiD. It had learned from 224-pixel copies of the Eye Disease Image Dataset. This one learned from the full-size photos, with half of the photos in every step made less sharp, so that sharpness can't stand in for a disease. It names 77.7% of the photos from known hospitals right when they are shrunk to 224 pixels, against 79.4% as they are.
 
 `training/train.py` trains and tests the models on two free Kaggle GPUs in about six hours. It needs a folder with the four collections below that aren't on Kaggle, which can't be shared here. `training/shrink_onnx.py` then halves the model file, because GitHub refuses files over 100 MB.
 
@@ -29,13 +30,13 @@ Public eye-photo collections. Their photos are not in this repository, except fo
 
 - **ARMD and normal:** test photos of RFMiD, by Samiksha Pachade and others, 2021, [Data 6(2), 14](https://www.mdpi.com/2306-5729/6/2/14)
 - **Cataract:** a mild one from [CSDI](https://huggingface.co/datasets/RainyNight/CSDI), by Zixun Xie and others, 2025. Only its stronger cataracts were used for training.
-- **Diabetic retinopathy and both glaucoma photos:** `DR1263`, `Glaucoma1341` and `Glaucoma1157` of the [Eye Disease Image Dataset](https://doi.org/10.17632/s9bfhswzjb.1), by Mohammad Riadur Rashid and others, 2024. The "Sylhet" photos below are small copies of this collection; these three were in the part kept for testing.
+- **Diabetic retinopathy and both glaucoma photos:** `DR1263`, `Glaucoma388` and `Glaucoma76` of the [Eye Disease Image Dataset](https://doi.org/10.17632/s9bfhswzjb.1), by Mohammad Riadur Rashid and others, 2024. These three were in the part kept for testing.
 
 The samples were picked because they are clear, so they don't show how often the model is right. The test results do.
 
 The collections:
 
-- **Trained on:** [ODIR-5K](https://huggingface.co/datasets/bumbledeep/odir), [RFMiD](https://www.kaggle.com/datasets/andrewmvd/retinal-disease-classification), [APTOS 2019](https://www.kaggle.com/datasets/mariaherrerot/aptos2019), [SMDG](https://www.kaggle.com/datasets/deathtrooper/multichannel-glaucoma-benchmark-dataset) (10 of its glaucoma collections), [Sylhet eye disease photos](https://www.kaggle.com/datasets/mahin661/eye-disease-classification-fundus-image-dataset)
+- **Trained on:** [ODIR-5K](https://huggingface.co/datasets/bumbledeep/odir), [RFMiD](https://www.kaggle.com/datasets/andrewmvd/retinal-disease-classification), [APTOS 2019](https://www.kaggle.com/datasets/mariaherrerot/aptos2019), [SMDG](https://www.kaggle.com/datasets/deathtrooper/multichannel-glaucoma-benchmark-dataset) (10 of its glaucoma collections), [Eye Disease Image Dataset](https://www.kaggle.com/datasets/linabennaa/original-eye-disease-image-dataset-mendeley), [Sylhet eye disease photos](https://www.kaggle.com/datasets/mahin661/eye-disease-classification-fundus-image-dataset) (only its cataracts: the others are small copies of the collection before it)
 - **First used as new hospitals, then trained on:** [FIVES](https://www.kaggle.com/datasets/mohamedbounechada/fives-a-fundus-image), [JSIEC](https://www.kaggle.com/datasets/linchundan/fundusimage1000), [Cataract dataset](https://www.kaggle.com/datasets/jr2ngb/cataractdataset), [HYGD](https://www.kaggle.com/datasets/nilesh2042/hillel-yaffe-glaucoma-dataset-hygd-images), and four from outside Kaggle:
   - Chaksu: Harish Kumar J R, Chandra Sekhar Seelamantula and others, 2023, [figshare 20123135](https://doi.org/10.6084/m9.figshare.20123135), CC BY 4.0
   - CSDI: Zixun Xie and others, 2025, on Hugging Face, CC BY 4.0

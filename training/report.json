@@ -27,316 +27,316 @@
   "torch": "2.11.0+cu130",
   "smoke": false,
   "photos_per_part": {
-    "train": 13190,
-    "outside": 6898,
-    "test": 3156,
-    "validation": 2635,
+    "train": 13868,
+    "outside": 6888,
+    "test": 3338,
+    "validation": 2753,
     "doubtful": 1012,
     "final": 455,
-    "dropped": 160
+    "dropped": 184
   },
   "limits": {
-    "Normal": 0.69,
-    "condition": 0.89
+    "Normal": 0.72,
+    "condition": 0.86
   },
   "known_hospitals": {
-    "photos": 3156,
-    "correct": 2575,
-    "accuracy": 0.8159,
-    "macro_f1": 0.7606,
-    "answered": 1862,
-    "correct_when_answered": 1781,
-    "with_a_condition": 1746,
-    "of_these_guessed_normal": 138,
-    "of_these_answered_normal": 37,
+    "photos": 3338,
+    "correct": 2649,
+    "accuracy": 0.7936,
+    "macro_f1": 0.7376,
+    "answered": 1878,
+    "correct_when_answered": 1770,
+    "with_a_condition": 1918,
+    "of_these_guessed_normal": 154,
+    "of_these_answered_normal": 32,
     "classes": {
       "ARMD": {
-        "photos": 44,
+        "photos": 48,
         "sensitivity": [
-          0.659,
-          0.489,
-          0.828
+          0.625,
+          0.458,
+          0.766
         ],
         "specificity": [
-          0.987,
-          0.983,
+          0.988,
+          0.984,
           0.992
         ],
-        "auc": 0.978
+        "auc": 0.963
       },
       "Cataract": {
-        "photos": 107,
+        "photos": 99,
         "sensitivity": [
-          0.953,
-          0.897,
-          0.992
+          0.929,
+          0.855,
+          0.99
         ],
         "specificity": [
-          0.994,
-          0.99,
-          0.997
+          0.992,
+          0.988,
+          0.995
         ],
-        "auc": 0.988
+        "auc": 0.995
       },
       "Diabetic Retinopathy": {
-        "photos": 871,
+        "photos": 870,
         "sensitivity": [
-          0.894,
           0.872,
-          0.916
-        ],
-        "specificity": [
-          0.957,
-          0.948,
-          0.965
-        ],
-        "auc": 0.981
-      },
-      "Glaucoma": {
-        "photos": 367,
-        "sensitivity": [
-          0.837,
-          0.795,
-          0.877
-        ],
-        "specificity": [
-          0.943,
-          0.933,
-          0.953
-        ],
-        "auc": 0.967
-      },
-      "Normal": {
-        "photos": 1410,
-        "sensitivity": [
-          0.782,
-          0.757,
-          0.805
-        ],
-        "specificity": [
-          0.921,
-          0.908,
-          0.934
-        ],
-        "auc": 0.944
-      },
-      "Other condition": {
-        "photos": 357,
-        "sensitivity": [
-          0.717,
-          0.668,
-          0.768
+          0.849,
+          0.896
         ],
         "specificity": [
           0.954,
           0.944,
           0.962
         ],
-        "auc": 0.958
+        "auc": 0.976
+      },
+      "Glaucoma": {
+        "photos": 371,
+        "sensitivity": [
+          0.749,
+          0.704,
+          0.794
+        ],
+        "specificity": [
+          0.943,
+          0.934,
+          0.951
+        ],
+        "auc": 0.95
+      },
+      "Normal": {
+        "photos": 1420,
+        "sensitivity": [
+          0.784,
+          0.76,
+          0.807
+        ],
+        "specificity": [
+          0.92,
+          0.907,
+          0.933
+        ],
+        "auc": 0.945
+      },
+      "Other condition": {
+        "photos": 530,
+        "sensitivity": [
+          0.711,
+          0.667,
+          0.754
+        ],
+        "specificity": [
+          0.934,
+          0.924,
+          0.944
+        ],
+        "auc": 0.934
       }
     },
     "confusion": {
       "ARMD": [
-        29,
+        30,
         0,
-        0,
-        0,
+        5,
         2,
+        3,
         0,
-        13
+        8
       ],
       "Cataract": [
         0,
-        102,
-        1,
-        1,
+        92,
+        3,
         2,
+        1,
         0,
         1
       ],
       "Diabetic Retinopathy": [
-        1,
-        2,
-        779,
+        3,
         6,
-        49,
+        759,
+        3,
+        51,
         0,
-        34
+        48
       ],
       "Glaucoma": [
-        2,
         0,
-        9,
-        307,
-        45,
+        1,
+        8,
+        278,
+        47,
         0,
-        4
+        37
       ],
       "Normal": [
-        22,
-        12,
-        55,
-        142,
-        1102,
+        20,
+        9,
+        56,
+        131,
+        1113,
         0,
-        77
+        91
       ],
       "Other condition": [
-        14,
-        5,
-        33,
-        9,
-        40,
+        16,
+        11,
+        42,
+        32,
+        52,
         0,
-        256
+        377
       ]
     }
   },
   "known_hospitals_first_five_classes": {
-    "photos": 2799,
-    "correct": 2319,
-    "accuracy": 0.8285,
-    "macro_f1": 0.8011,
-    "answered": 1723,
-    "correct_when_answered": 1656,
-    "with_a_condition": 1389,
-    "of_these_guessed_normal": 98,
-    "of_these_answered_normal": 28,
+    "photos": 2808,
+    "correct": 2272,
+    "accuracy": 0.8091,
+    "macro_f1": 0.7853,
+    "answered": 1636,
+    "correct_when_answered": 1552,
+    "with_a_condition": 1388,
+    "of_these_guessed_normal": 102,
+    "of_these_answered_normal": 24,
     "classes": {
       "ARMD": {
-        "photos": 44,
+        "photos": 48,
         "sensitivity": [
-          0.659,
-          0.486,
-          0.833
+          0.625,
+          0.471,
+          0.769
         ],
         "specificity": [
-          0.991,
-          0.987,
+          0.992,
+          0.988,
           0.995
         ],
-        "auc": 0.982
+        "auc": 0.966
       },
       "Cataract": {
-        "photos": 107,
+        "photos": 99,
         "sensitivity": [
-          0.953,
-          0.904,
-          0.991
+          0.929,
+          0.86,
+          0.989
         ],
         "specificity": [
-          0.995,
+          0.994,
           0.991,
           0.997
         ],
-        "auc": 0.989
+        "auc": 0.996
       },
       "Diabetic Retinopathy": {
-        "photos": 871,
+        "photos": 870,
         "sensitivity": [
-          0.894,
           0.872,
-          0.914
+          0.85,
+          0.895
         ],
         "specificity": [
-          0.966,
-          0.958,
-          0.975
+          0.963,
+          0.953,
+          0.972
         ],
-        "auc": 0.983
+        "auc": 0.979
       },
       "Glaucoma": {
-        "photos": 367,
+        "photos": 371,
         "sensitivity": [
-          0.837,
-          0.799,
-          0.873
+          0.749,
+          0.706,
+          0.792
         ],
         "specificity": [
-          0.939,
-          0.928,
-          0.949
+          0.943,
+          0.933,
+          0.953
         ],
-        "auc": 0.964
+        "auc": 0.95
       },
       "Normal": {
-        "photos": 1410,
+        "photos": 1420,
         "sensitivity": [
-          0.782,
-          0.759,
-          0.804
+          0.784,
+          0.76,
+          0.807
         ],
         "specificity": [
-          0.929,
-          0.915,
-          0.943
+          0.927,
+          0.912,
+          0.94
         ],
-        "auc": 0.949
+        "auc": 0.946
       }
     },
     "confusion": {
       "ARMD": [
-        29,
+        30,
         0,
-        0,
-        0,
+        5,
         2,
+        3,
         0,
-        13
+        8
       ],
       "Cataract": [
         0,
-        102,
-        1,
-        1,
+        92,
+        3,
         2,
+        1,
         0,
         1
       ],
       "Diabetic Retinopathy": [
-        1,
-        2,
-        779,
+        3,
         6,
-        49,
+        759,
+        3,
+        51,
         0,
-        34
+        48
       ],
       "Glaucoma": [
-        2,
         0,
-        9,
-        307,
-        45,
+        1,
+        8,
+        278,
+        47,
         0,
-        4
+        37
       ],
       "Normal": [
-        22,
-        12,
-        55,
-        142,
-        1102,
+        20,
+        9,
+        56,
+        131,
+        1113,
         0,
-        77
+        91
       ]
     }
   },
   "known_hospitals_by_source": {
     "APTOS": {
-      "photos": 598,
-      "correct": 583,
-      "macro_f1": 0.9828
+      "photos": 597,
+      "correct": 587,
+      "macro_f1": 0.9883
     },
     "BEH": {
-      "photos": 111,
-      "correct": 83,
-      "macro_f1": 0.7391
+      "photos": 109,
+      "correct": 57,
+      "macro_f1": 0.5974
     },
     "CRFO-v4": {
-      "photos": 14,
-      "correct": 11,
-      "macro_f1": 0.7544
+      "photos": 12,
+      "correct": 7,
+      "macro_f1": 0.5196
     },
     "DRISHTI-GS1-test": {
       "photos": 9,
@@ -344,14 +344,19 @@
       "macro_f1": 0.8831
     },
     "DRISHTI-GS1-train": {
-      "photos": 9,
+      "photos": 8,
       "correct": 7,
-      "macro_f1": 0.775
+      "macro_f1": 0.873
+    },
+    "EDID": {
+      "photos": 828,
+      "correct": 667,
+      "macro_f1": 0.801
     },
     "HRF": {
-      "photos": 5,
-      "correct": 5,
-      "macro_f1": 1.0
+      "photos": 4,
+      "correct": 3,
+      "macro_f1": 0.7333
     },
     "LES-AV": {
       "photos": 4,
@@ -359,321 +364,321 @@
       "macro_f1": 1.0
     },
     "ODIR": {
-      "photos": 1044,
-      "correct": 673,
-      "macro_f1": 0.6078
+      "photos": 1050,
+      "correct": 709,
+      "macro_f1": 0.6211
     },
     "ORIGA": {
-      "photos": 111,
-      "correct": 87,
-      "macro_f1": 0.7413
+      "photos": 109,
+      "correct": 79,
+      "macro_f1": 0.7014
     },
     "PAPILA": {
-      "photos": 76,
-      "correct": 70,
-      "macro_f1": 0.8725
+      "photos": 72,
+      "correct": 62,
+      "macro_f1": 0.7895
     },
     "REFUGE1-train": {
-      "photos": 65,
-      "correct": 61,
-      "macro_f1": 0.8674
+      "photos": 67,
+      "correct": 62,
+      "macro_f1": 0.8536
     },
     "REFUGE1-val": {
-      "photos": 63,
-      "correct": 59,
-      "macro_f1": 0.8704
+      "photos": 66,
+      "correct": 63,
+      "macro_f1": 0.8872
     },
     "RFMiD": {
-      "photos": 340,
-      "correct": 286,
-      "macro_f1": 0.7981
+      "photos": 342,
+      "correct": 273,
+      "macro_f1": 0.7223
     },
     "Sylhet": {
-      "photos": 707,
-      "correct": 638,
-      "macro_f1": 0.914
+      "photos": 61,
+      "correct": 61,
+      "macro_f1": 1.0
     }
   },
   "new_hospitals": {
-    "photos": 6898,
-    "correct": 4349,
-    "accuracy": 0.6305,
-    "macro_f1": 0.5654,
-    "answered": 3135,
-    "correct_when_answered": 2390,
-    "with_a_condition": 3204,
-    "of_these_guessed_normal": 718,
-    "of_these_answered_normal": 324,
+    "photos": 6888,
+    "correct": 4653,
+    "accuracy": 0.6755,
+    "macro_f1": 0.6003,
+    "answered": 3352,
+    "correct_when_answered": 2642,
+    "with_a_condition": 3201,
+    "of_these_guessed_normal": 601,
+    "of_these_answered_normal": 232,
     "classes": {
       "ARMD": {
         "photos": 527,
         "sensitivity": [
-          0.787,
-          0.751,
-          0.821
+          0.776,
+          0.739,
+          0.813
         ],
         "specificity": [
           0.98,
-          0.977,
+          0.976,
           0.984
         ],
-        "auc": 0.958
+        "auc": 0.963
       },
       "Cataract": {
         "photos": 248,
         "sensitivity": [
-          0.331,
-          0.26,
-          0.397
+          0.355,
+          0.287,
+          0.426
         ],
         "specificity": [
-          0.994,
-          0.992,
-          0.996
+          0.993,
+          0.991,
+          0.995
         ],
-        "auc": 0.905
+        "auc": 0.88
       },
       "Diabetic Retinopathy": {
-        "photos": 635,
+        "photos": 633,
         "sensitivity": [
-          0.726,
-          0.69,
-          0.762
+          0.684,
+          0.641,
+          0.722
         ],
         "specificity": [
-          0.903,
-          0.894,
-          0.911
+          0.893,
+          0.884,
+          0.902
         ],
-        "auc": 0.876
+        "auc": 0.859
       },
       "Glaucoma": {
-        "photos": 1050,
+        "photos": 1049,
         "sensitivity": [
-          0.575,
-          0.535,
-          0.611
+          0.586,
+          0.548,
+          0.625
         ],
         "specificity": [
-          0.891,
-          0.882,
-          0.9
+          0.939,
+          0.932,
+          0.946
         ],
-        "auc": 0.844
+        "auc": 0.874
       },
       "Normal": {
-        "photos": 3694,
+        "photos": 3687,
         "sensitivity": [
-          0.682,
-          0.664,
-          0.7
+          0.74,
+          0.723,
+          0.757
         ],
         "specificity": [
-          0.776,
-          0.759,
-          0.792
+          0.812,
+          0.797,
+          0.828
         ],
-        "auc": 0.818
+        "auc": 0.858
       },
       "Other condition": {
         "photos": 744,
         "sensitivity": [
-          0.359,
-          0.324,
-          0.395
+          0.508,
+          0.47,
+          0.546
         ],
         "specificity": [
-          0.932,
-          0.924,
-          0.939
+          0.929,
+          0.921,
+          0.936
         ],
-        "auc": 0.758
+        "auc": 0.85
       }
     },
     "confusion": {
       "ARMD": [
-        415,
-        8,
-        8,
-        1,
-        16,
+        409,
+        6,
+        13,
+        3,
+        15,
         0,
-        79
+        81
       ],
       "Cataract": [
-        8,
-        82,
-        19,
-        19,
-        107,
+        10,
+        88,
+        13,
+        29,
+        92,
         0,
-        13
+        16
       ],
       "Diabetic Retinopathy": [
-        16,
-        7,
-        461,
-        21,
-        61,
-        0,
-        69
+        22,
+        8,
+        433,
+        17,
+        62,
+        1,
+        90
       ],
       "Glaucoma": [
-        12,
+        10,
+        13,
         7,
-        9,
-        604,
-        356,
+        615,
+        347,
         0,
-        62
+        57
       ],
       "Normal": [
-        24,
-        10,
-        437,
-        505,
-        2520,
+        36,
+        11,
+        462,
+        255,
+        2730,
         0,
-        198
+        193
       ],
       "Other condition": [
-        65,
-        5,
-        137,
-        91,
-        178,
-        1,
-        267
+        47,
+        9,
+        173,
+        52,
+        85,
+        0,
+        378
       ]
     }
   },
   "new_hospitals_first_five_classes": {
-    "photos": 6154,
-    "correct": 4082,
-    "accuracy": 0.6633,
-    "macro_f1": 0.6329,
-    "answered": 2946,
-    "correct_when_answered": 2331,
-    "with_a_condition": 2460,
-    "of_these_guessed_normal": 540,
-    "of_these_answered_normal": 265,
+    "photos": 6144,
+    "correct": 4275,
+    "accuracy": 0.6958,
+    "macro_f1": 0.6489,
+    "answered": 3116,
+    "correct_when_answered": 2500,
+    "with_a_condition": 2457,
+    "of_these_guessed_normal": 516,
+    "of_these_answered_normal": 224,
     "classes": {
       "ARMD": {
         "photos": 527,
         "sensitivity": [
-          0.787,
-          0.753,
-          0.821
+          0.776,
+          0.74,
+          0.811
         ],
         "specificity": [
-          0.989,
           0.986,
-          0.992
+          0.983,
+          0.989
         ],
-        "auc": 0.964
+        "auc": 0.966
       },
       "Cataract": {
         "photos": 248,
         "sensitivity": [
-          0.331,
-          0.266,
-          0.396
+          0.355,
+          0.287,
+          0.427
         ],
         "specificity": [
-          0.995,
-          0.993,
+          0.994,
+          0.991,
           0.996
         ],
-        "auc": 0.907
+        "auc": 0.878
       },
       "Diabetic Retinopathy": {
-        "photos": 635,
+        "photos": 633,
         "sensitivity": [
-          0.726,
-          0.687,
-          0.763
+          0.684,
+          0.645,
+          0.724
         ],
         "specificity": [
-          0.914,
-          0.905,
-          0.923
+          0.91,
+          0.901,
+          0.919
         ],
-        "auc": 0.881
+        "auc": 0.868
       },
       "Glaucoma": {
-        "photos": 1050,
+        "photos": 1049,
         "sensitivity": [
-          0.575,
-          0.537,
-          0.614
+          0.586,
+          0.546,
+          0.628
         ],
         "specificity": [
-          0.893,
-          0.883,
-          0.902
+          0.94,
+          0.932,
+          0.948
         ],
-        "auc": 0.845
+        "auc": 0.874
       },
       "Normal": {
-        "photos": 3694,
+        "photos": 3687,
         "sensitivity": [
-          0.682,
-          0.665,
-          0.698
+          0.74,
+          0.724,
+          0.758
         ],
         "specificity": [
-          0.78,
-          0.76,
-          0.799
+          0.79,
+          0.77,
+          0.809
         ],
-        "auc": 0.822
+        "auc": 0.842
       }
     },
     "confusion": {
       "ARMD": [
-        415,
-        8,
-        8,
-        1,
-        16,
+        409,
+        6,
+        13,
+        3,
+        15,
         0,
-        79
+        81
       ],
       "Cataract": [
-        8,
-        82,
-        19,
-        19,
-        107,
+        10,
+        88,
+        13,
+        29,
+        92,
         0,
-        13
+        16
       ],
       "Diabetic Retinopathy": [
-        16,
-        7,
-        461,
-        21,
-        61,
-        0,
-        69
+        22,
+        8,
+        433,
+        17,
+        62,
+        1,
+        90
       ],
       "Glaucoma": [
-        12,
+        10,
+        13,
         7,
-        9,
-        604,
-        356,
+        615,
+        347,
         0,
-        62
+        57
       ],
       "Normal": [
-        24,
-        10,
-        437,
-        505,
-        2520,
+        36,
+        11,
+        462,
+        255,
+        2730,
         0,
-        198
+        193
       ]
     }
   },
@@ -683,445 +688,445 @@
       "correct": 63,
       "accuracy": 0.4257,
       "macro_f1": 0.5972,
-      "answered": 42,
-      "correct_when_answered": 27,
+      "answered": 32,
+      "correct_when_answered": 22,
       "with_a_condition": 148,
-      "of_these_guessed_normal": 49,
-      "of_these_answered_normal": 11,
+      "of_these_guessed_normal": 42,
+      "of_these_answered_normal": 7,
       "classes": {},
       "confusion": {
         "Cataract": [
-          6,
+          8,
           63,
-          14,
-          12,
-          49,
+          10,
+          16,
+          42,
           0,
-          4
+          9
         ]
       }
     },
     "Cataract dataset": {
       "photos": 501,
-      "correct": 323,
-      "accuracy": 0.6447,
-      "macro_f1": 0.5734,
-      "answered": 229,
-      "correct_when_answered": 171,
+      "correct": 337,
+      "accuracy": 0.6727,
+      "macro_f1": 0.6197,
+      "answered": 173,
+      "correct_when_answered": 143,
       "with_a_condition": 201,
-      "of_these_guessed_normal": 100,
-      "of_these_answered_normal": 54,
+      "of_these_guessed_normal": 78,
+      "of_these_answered_normal": 27,
       "classes": {
         "Cataract": {
           "photos": 100,
           "sensitivity": [
-            0.19,
-            0.115,
-            0.274
+            0.25,
+            0.167,
+            0.34
           ],
           "specificity": [
-            1.0,
-            1.0,
+            0.998,
+            0.992,
             1.0
           ],
-          "auc": 0.861
+          "auc": 0.843
         },
         "Glaucoma": {
           "photos": 101,
           "sensitivity": [
-            0.535,
-            0.431,
-            0.634
+            0.683,
+            0.591,
+            0.776
           ],
           "specificity": [
-            0.96,
-            0.94,
-            0.978
+            0.917,
+            0.89,
+            0.943
           ],
-          "auc": 0.892
+          "auc": 0.914
         },
         "Normal": {
           "photos": 300,
           "sensitivity": [
-            0.833,
-            0.785,
-            0.873
+            0.81,
+            0.762,
+            0.853
           ],
           "specificity": [
-            0.502,
-            0.436,
-            0.574
+            0.612,
+            0.546,
+            0.676
           ],
-          "auc": 0.714
+          "auc": 0.773
         }
       },
       "confusion": {
         "Cataract": [
           2,
-          19,
-          5,
-          7,
-          58,
+          25,
+          3,
+          13,
+          50,
           0,
-          9
+          7
         ],
         "Glaucoma": [
           0,
           0,
-          3,
-          54,
-          42,
+          2,
+          69,
+          28,
           0,
           2
         ],
         "Normal": [
-          2,
+          1,
+          1,
+          12,
+          20,
+          243,
           0,
-          21,
-          9,
-          250,
-          0,
-          18
+          23
         ]
       }
     },
     "Chaksu": {
       "photos": 927,
-      "correct": 712,
-      "accuracy": 0.7681,
-      "macro_f1": 0.6184,
-      "answered": 677,
-      "correct_when_answered": 579,
+      "correct": 742,
+      "accuracy": 0.8004,
+      "macro_f1": 0.6344,
+      "answered": 656,
+      "correct_when_answered": 565,
       "with_a_condition": 188,
-      "of_these_guessed_normal": 124,
-      "of_these_answered_normal": 92,
+      "of_these_guessed_normal": 131,
+      "of_these_answered_normal": 87,
       "classes": {
         "Glaucoma": {
           "photos": 188,
           "sensitivity": [
-            0.335,
-            0.272,
-            0.402
+            0.287,
+            0.22,
+            0.357
           ],
           "specificity": [
-            0.889,
-            0.865,
-            0.911
+            0.949,
+            0.932,
+            0.963
           ],
-          "auc": 0.745
+          "auc": 0.76
         },
         "Normal": {
           "photos": 739,
           "sensitivity": [
-            0.878,
-            0.853,
-            0.901
+            0.931,
+            0.911,
+            0.948
           ],
           "specificity": [
-            0.34,
-            0.274,
-            0.408
+            0.303,
+            0.234,
+            0.371
           ],
-          "auc": 0.652
+          "auc": 0.668
         }
       },
       "confusion": {
         "Glaucoma": [
           0,
           0,
+          1,
+          54,
+          131,
           0,
-          63,
-          124,
-          0,
-          1
+          2
         ],
         "Normal": [
           0,
           0,
           4,
-          82,
-          649,
+          38,
+          688,
           0,
-          4
+          9
         ]
       }
     },
     "FD3611": {
-      "photos": 2744,
-      "correct": 1609,
-      "accuracy": 0.5864,
-      "macro_f1": 0.4921,
-      "answered": 1100,
-      "correct_when_answered": 785,
-      "with_a_condition": 526,
-      "of_these_guessed_normal": 35,
-      "of_these_answered_normal": 3,
+      "photos": 2735,
+      "correct": 1768,
+      "accuracy": 0.6464,
+      "macro_f1": 0.5251,
+      "answered": 1261,
+      "correct_when_answered": 904,
+      "with_a_condition": 524,
+      "of_these_guessed_normal": 53,
+      "of_these_answered_normal": 4,
       "classes": {
         "Diabetic Retinopathy": {
-          "photos": 329,
+          "photos": 327,
           "sensitivity": [
-            0.796,
-            0.744,
-            0.844
+            0.706,
+            0.646,
+            0.766
           ],
           "specificity": [
-            0.818,
-            0.799,
-            0.836
+            0.807,
+            0.787,
+            0.826
           ],
-          "auc": 0.875
+          "auc": 0.82
         },
         "Normal": {
-          "photos": 2218,
+          "photos": 2211,
           "sensitivity": [
-            0.587,
-            0.562,
-            0.612
+            0.662,
+            0.639,
+            0.686
           ],
           "specificity": [
-            0.933,
-            0.908,
-            0.956
+            0.899,
+            0.868,
+            0.927
           ],
-          "auc": 0.914
+          "auc": 0.909
         },
         "Other condition": {
           "photos": 197,
           "sensitivity": [
-            0.223,
-            0.162,
-            0.29
+            0.371,
+            0.295,
+            0.444
           ],
           "specificity": [
-            0.947,
-            0.938,
-            0.956
+            0.936,
+            0.926,
+            0.947
           ],
-          "auc": 0.737
+          "auc": 0.787
         }
       },
       "confusion": {
         "Diabetic Retinopathy": [
-          11,
+          16,
           7,
-          262,
-          17,
-          3,
-          0,
-          29
+          231,
+          11,
+          6,
+          1,
+          55
         ],
         "Normal": [
-          13,
-          8,
-          396,
-          393,
-          1303,
+          28,
+          7,
+          431,
+          174,
+          1464,
           0,
-          105
+          107
         ],
         "Other condition": [
           7,
-          3,
-          43,
-          68,
-          32,
+          6,
+          33,
+          31,
+          47,
           0,
-          44
+          73
         ]
       }
     },
     "FIVES": {
-      "photos": 800,
-      "correct": 533,
-      "accuracy": 0.6663,
-      "macro_f1": 0.7236,
-      "answered": 434,
-      "correct_when_answered": 339,
-      "with_a_condition": 600,
-      "of_these_guessed_normal": 117,
-      "of_these_answered_normal": 60,
+      "photos": 799,
+      "correct": 543,
+      "accuracy": 0.6796,
+      "macro_f1": 0.7233,
+      "answered": 464,
+      "correct_when_answered": 369,
+      "with_a_condition": 599,
+      "of_these_guessed_normal": 128,
+      "of_these_answered_normal": 64,
       "classes": {
         "ARMD": {
           "photos": 200,
           "sensitivity": [
             0.64,
             0.574,
-            0.702
+            0.708
           ],
           "specificity": [
-            0.988,
-            0.978,
-            0.995
+            0.99,
+            0.982,
+            0.997
           ],
-          "auc": 0.919
+          "auc": 0.941
         },
         "Diabetic Retinopathy": {
           "photos": 200,
           "sensitivity": [
-            0.57,
-            0.5,
-            0.639
+            0.565,
+            0.492,
+            0.63
           ],
           "specificity": [
-            0.988,
-            0.979,
-            0.997
+            0.982,
+            0.97,
+            0.992
           ],
-          "auc": 0.867
+          "auc": 0.875
         },
         "Glaucoma": {
-          "photos": 200,
+          "photos": 199,
           "sensitivity": [
-            0.54,
-            0.47,
-            0.615
+            0.543,
+            0.474,
+            0.61
           ],
           "specificity": [
-            0.99,
-            0.981,
-            0.997
+            0.987,
+            0.977,
+            0.995
           ],
-          "auc": 0.911
+          "auc": 0.891
         },
         "Normal": {
           "photos": 200,
           "sensitivity": [
-            0.915,
-            0.875,
-            0.949
+            0.97,
+            0.944,
+            0.99
           ],
           "specificity": [
-            0.805,
-            0.772,
-            0.837
+            0.786,
+            0.754,
+            0.818
           ],
-          "auc": 0.927
+          "auc": 0.929
         }
       },
       "confusion": {
         "ARMD": [
           128,
           0,
-          5,
+          9,
           0,
-          7,
+          11,
           0,
-          60
+          52
         ],
         "Diabetic Retinopathy": [
+          6,
+          1,
+          113,
           5,
+          40,
           0,
-          114,
-          3,
-          38,
-          0,
-          40
+          35
         ],
         "Glaucoma": [
           0,
           5,
           1,
           108,
-          72,
+          77,
           0,
-          14
+          8
         ],
         "Normal": [
-          2,
+          0,
           0,
           1,
           3,
-          183,
+          194,
           0,
-          11
+          2
         ]
       }
     },
     "HYGD": {
       "photos": 747,
-      "correct": 463,
-      "accuracy": 0.6198,
-      "macro_f1": 0.627,
-      "answered": 206,
-      "correct_when_answered": 145,
+      "correct": 474,
+      "accuracy": 0.6345,
+      "macro_f1": 0.6445,
+      "answered": 265,
+      "correct_when_answered": 207,
       "with_a_condition": 548,
-      "of_these_guessed_normal": 118,
-      "of_these_answered_normal": 38,
+      "of_these_guessed_normal": 111,
+      "of_these_answered_normal": 28,
       "classes": {
         "Glaucoma": {
           "photos": 548,
           "sensitivity": [
-            0.668,
-            0.605,
-            0.727
+            0.677,
+            0.613,
+            0.734
           ],
           "specificity": [
-            0.91,
-            0.857,
-            0.957
+            0.899,
+            0.847,
+            0.949
           ],
-          "auc": 0.883
+          "auc": 0.887
         },
         "Normal": {
           "photos": 199,
           "sensitivity": [
-            0.487,
-            0.406,
-            0.557
+            0.518,
+            0.438,
+            0.593
           ],
           "specificity": [
-            0.785,
-            0.734,
-            0.829
+            0.797,
+            0.746,
+            0.841
           ],
-          "auc": 0.675
+          "auc": 0.708
         }
       },
       "confusion": {
         "Glaucoma": [
-          12,
-          2,
-          5,
-          366,
-          118,
+          10,
+          8,
+          3,
+          371,
+          111,
           0,
           45
         ],
         "Normal": [
           7,
-          2,
-          15,
-          18,
-          97,
+          3,
+          14,
+          20,
+          103,
           0,
-          60
+          52
         ]
       }
     },
     "JSIEC": {
       "photos": 704,
-      "correct": 359,
-      "accuracy": 0.5099,
-      "macro_f1": 0.5024,
-      "answered": 266,
-      "correct_when_answered": 166,
+      "correct": 445,
+      "accuracy": 0.6321,
+      "macro_f1": 0.5934,
+      "answered": 308,
+      "correct_when_answered": 243,
       "with_a_condition": 666,
-      "of_these_guessed_normal": 166,
-      "of_these_answered_normal": 65,
+      "of_these_guessed_normal": 54,
+      "of_these_answered_normal": 14,
       "classes": {
         "Diabetic Retinopathy": {
           "photos": 106,
           "sensitivity": [
-            0.802,
-            0.71,
-            0.881
+            0.84,
+            0.759,
+            0.91
           ],
           "specificity": [
-            0.843,
-            0.815,
-            0.871
+            0.766,
+            0.732,
+            0.798
           ],
-          "auc": 0.907
+          "auc": 0.895
         },
         "Glaucoma": {
           "photos": 13,
@@ -1131,11 +1136,11 @@
             1.0
           ],
           "specificity": [
-            0.965,
-            0.951,
-            0.98
+            0.968,
+            0.954,
+            0.981
           ],
-          "auc": 0.999
+          "auc": 0.997
         },
         "Normal": {
           "photos": 38,
@@ -1145,34 +1150,34 @@
             1.0
           ],
           "specificity": [
-            0.751,
-            0.717,
-            0.783
+            0.919,
+            0.897,
+            0.939
           ],
-          "auc": 0.985
+          "auc": 0.994
         },
         "Other condition": {
           "photos": 547,
           "sensitivity": [
-            0.408,
-            0.366,
-            0.449
+            0.558,
+            0.516,
+            0.595
           ],
           "specificity": [
             1.0,
             1.0,
             1.0
           ],
-          "auc": 0.939
+          "auc": 0.956
         }
       },
       "confusion": {
         "Diabetic Retinopathy": [
           0,
           0,
-          85,
+          89,
           1,
-          20,
+          16,
           0,
           0
         ],
@@ -1195,96 +1200,96 @@
           0
         ],
         "Other condition": [
-          58,
-          2,
-          94,
-          23,
-          146,
-          1,
-          223
+          40,
+          3,
+          140,
+          21,
+          38,
+          0,
+          305
         ]
       }
     },
     "PCO-nAMD": {
       "photos": 327,
-      "correct": 287,
-      "accuracy": 0.8777,
-      "macro_f1": 0.9349,
-      "answered": 181,
-      "correct_when_answered": 178,
+      "correct": 281,
+      "accuracy": 0.8593,
+      "macro_f1": 0.9243,
+      "answered": 193,
+      "correct_when_answered": 189,
       "with_a_condition": 327,
-      "of_these_guessed_normal": 9,
+      "of_these_guessed_normal": 4,
       "of_these_answered_normal": 1,
       "classes": {},
       "confusion": {
         "ARMD": [
-          287,
-          8,
+          281,
+          6,
+          4,
           3,
-          1,
-          9,
+          4,
           0,
-          19
+          29
         ]
       }
     }
   },
   "never_used_before": {
     "photos": 455,
-    "correct": 393,
-    "accuracy": 0.8637,
-    "macro_f1": 0.8898,
-    "answered": 316,
-    "correct_when_answered": 310,
+    "correct": 394,
+    "accuracy": 0.8659,
+    "macro_f1": 0.8867,
+    "answered": 327,
+    "correct_when_answered": 316,
     "with_a_condition": 326,
-    "of_these_guessed_normal": 15,
-    "of_these_answered_normal": 3,
+    "of_these_guessed_normal": 17,
+    "of_these_answered_normal": 6,
     "classes": {
       "Diabetic Retinopathy": {
         "photos": 326,
         "sensitivity": [
-          0.877,
-          0.839,
-          0.91
+          0.887,
+          0.849,
+          0.917
         ],
         "specificity": [
+          0.984,
           0.961,
-          0.924,
-          0.992
+          1.0
         ],
-        "auc": 0.983
+        "auc": 0.985
       },
       "Normal": {
         "photos": 129,
         "sensitivity": [
-          0.829,
-          0.762,
-          0.892
+          0.814,
+          0.745,
+          0.876
         ],
         "specificity": [
-          0.954,
-          0.93,
-          0.976
+          0.948,
+          0.922,
+          0.969
         ],
-        "auc": 0.979
+        "auc": 0.97
       }
     },
     "confusion": {
       "Diabetic Retinopathy": [
-        3,
+        2,
         0,
-        286,
-        1,
-        15,
+        289,
+        2,
+        17,
         0,
-        21
+        16
       ],
       "Normal": [
         0,
         0,
-        5,
-        5,
-        107,
+        2,
+        10,
+        105,
         0,
         12
       ]
@@ -1292,907 +1297,989 @@
   },
   "doubtful_labels": {
     "photos": 1012,
-    "correct": 384,
-    "accuracy": 0.3794,
-    "macro_f1": 0.3464,
-    "answered": 472,
-    "correct_when_answered": 247,
+    "correct": 359,
+    "accuracy": 0.3547,
+    "macro_f1": 0.3594,
+    "answered": 427,
+    "correct_when_answered": 200,
     "with_a_condition": 293,
-    "of_these_guessed_normal": 151,
-    "of_these_answered_normal": 111,
+    "of_these_guessed_normal": 132,
+    "of_these_answered_normal": 87,
     "classes": {
       "Glaucoma": {
         "photos": 293,
         "sensitivity": [
-          0.058,
-          0.033,
-          0.085
+          0.109,
+          0.073,
+          0.147
         ],
         "specificity": [
-          0.955,
-          0.94,
-          0.97
+          0.908,
+          0.887,
+          0.927
         ],
         "auc": 0.504
       },
       "Normal": {
         "photos": 719,
         "sensitivity": [
-          0.51,
-          0.475,
-          0.548
+          0.455,
+          0.42,
+          0.49
         ],
         "specificity": [
-          0.485,
-          0.427,
-          0.539
+          0.549,
+          0.49,
+          0.606
         ],
-        "auc": 0.481
+        "auc": 0.479
       }
     },
     "confusion": {
       "Glaucoma": [
-        30,
-        2,
-        39,
-        17,
-        151,
+        15,
+        3,
+        50,
+        32,
+        132,
         0,
-        54
+        61
       ],
       "Normal": [
-        52,
-        13,
-        113,
-        32,
-        367,
+        28,
+        16,
+        135,
+        66,
+        327,
         0,
-        142
+        147
       ]
     }
   },
-  "not_eye_photos_refused": "1185/1200",
-  "eye_photos_wrongly_refused": "1/10509",
+  "not_eye_photos_refused": "1182/1200",
+  "eye_photos_wrongly_refused": "1/10681",
+  "known_hospitals_small_copies": {
+    "all": {
+      "photos": 3338,
+      "correct_full_size": 2649,
+      "correct_as_small_copy": 2593
+    },
+    "APTOS": {
+      "photos": 597,
+      "correct_full_size": 587,
+      "correct_as_small_copy": 570
+    },
+    "BEH": {
+      "photos": 109,
+      "correct_full_size": 57,
+      "correct_as_small_copy": 64
+    },
+    "CRFO-v4": {
+      "photos": 12,
+      "correct_full_size": 7,
+      "correct_as_small_copy": 6
+    },
+    "DRISHTI-GS1-test": {
+      "photos": 9,
+      "correct_full_size": 8,
+      "correct_as_small_copy": 8
+    },
+    "DRISHTI-GS1-train": {
+      "photos": 8,
+      "correct_full_size": 7,
+      "correct_as_small_copy": 7
+    },
+    "EDID": {
+      "photos": 828,
+      "correct_full_size": 667,
+      "correct_as_small_copy": 672
+    },
+    "HRF": {
+      "photos": 4,
+      "correct_full_size": 3,
+      "correct_as_small_copy": 2
+    },
+    "LES-AV": {
+      "photos": 4,
+      "correct_full_size": 4,
+      "correct_as_small_copy": 4
+    },
+    "ODIR": {
+      "photos": 1050,
+      "correct_full_size": 709,
+      "correct_as_small_copy": 669
+    },
+    "ORIGA": {
+      "photos": 109,
+      "correct_full_size": 79,
+      "correct_as_small_copy": 76
+    },
+    "PAPILA": {
+      "photos": 72,
+      "correct_full_size": 62,
+      "correct_as_small_copy": 58
+    },
+    "REFUGE1-train": {
+      "photos": 67,
+      "correct_full_size": 62,
+      "correct_as_small_copy": 62
+    },
+    "REFUGE1-val": {
+      "photos": 66,
+      "correct_full_size": 63,
+      "correct_as_small_copy": 60
+    },
+    "RFMiD": {
+      "photos": 342,
+      "correct_full_size": 273,
+      "correct_as_small_copy": 274
+    },
+    "Sylhet": {
+      "photos": 61,
+      "correct_full_size": 61,
+      "correct_as_small_copy": 61
+    }
+  },
   "each_model_alone": {
     "efficientnet_b3": {
       "known_hospitals_first_five_classes": {
-        "photos": 2799,
-        "correct": 2284,
-        "accuracy": 0.816,
-        "macro_f1": 0.8
+        "photos": 2808,
+        "correct": 2258,
+        "accuracy": 0.8041,
+        "macro_f1": 0.7772
       },
       "new_hospitals_first_five_classes": {
-        "photos": 6154,
-        "correct": 3915,
-        "accuracy": 0.6362,
-        "macro_f1": 0.6057
+        "photos": 6144,
+        "correct": 4216,
+        "accuracy": 0.6862,
+        "macro_f1": 0.6191
       },
       "never_used_before": {
         "photos": 455,
-        "correct": 394,
-        "accuracy": 0.8659,
-        "macro_f1": 0.8883
+        "correct": 390,
+        "accuracy": 0.8571,
+        "macro_f1": 0.8767
       }
     },
     "vit_small_patch14_reg4_dinov2": {
       "known_hospitals_first_five_classes": {
-        "photos": 2799,
-        "correct": 2260,
-        "accuracy": 0.8074,
-        "macro_f1": 0.7745
+        "photos": 2808,
+        "correct": 2204,
+        "accuracy": 0.7849,
+        "macro_f1": 0.7665
       },
       "new_hospitals_first_five_classes": {
-        "photos": 6154,
-        "correct": 4029,
-        "accuracy": 0.6547,
-        "macro_f1": 0.6406
+        "photos": 6144,
+        "correct": 4140,
+        "accuracy": 0.6738,
+        "macro_f1": 0.6465
       },
       "never_used_before": {
         "photos": 455,
-        "correct": 379,
-        "accuracy": 0.833,
-        "macro_f1": 0.8671
+        "correct": 392,
+        "accuracy": 0.8615,
+        "macro_f1": 0.8746
       }
     }
   },
   "runs": {
     "efficientnet_b3 without Cataract dataset and PCO-nAMD": {
-      "photos": 19176,
+      "photos": 19844,
       "history": [
         {
           "epoch": 1,
-          "loss": 1.2222,
-          "validation_macro_f1": 0.6044,
-          "minutes": 5.5
+          "loss": 1.2407,
+          "validation_macro_f1": 0.6004,
+          "minutes": 6.0
         },
         {
           "epoch": 2,
-          "loss": 0.8512,
-          "validation_macro_f1": 0.6837,
-          "minutes": 5.5
+          "loss": 0.8785,
+          "validation_macro_f1": 0.672,
+          "minutes": 5.9
         },
         {
           "epoch": 3,
-          "loss": 0.7823,
-          "validation_macro_f1": 0.7025,
-          "minutes": 5.5
+          "loss": 0.8274,
+          "validation_macro_f1": 0.7099,
+          "minutes": 5.9
         },
         {
           "epoch": 4,
-          "loss": 0.735,
-          "validation_macro_f1": 0.7271,
-          "minutes": 5.5
+          "loss": 0.7651,
+          "validation_macro_f1": 0.7174,
+          "minutes": 5.9
         },
         {
           "epoch": 5,
-          "loss": 0.6926,
-          "validation_macro_f1": 0.7495,
-          "minutes": 5.5
+          "loss": 0.7241,
+          "validation_macro_f1": 0.7241,
+          "minutes": 5.9
         },
         {
           "epoch": 6,
-          "loss": 0.6542,
-          "validation_macro_f1": 0.7635,
-          "minutes": 5.5
+          "loss": 0.6881,
+          "validation_macro_f1": 0.745,
+          "minutes": 5.9
         },
         {
           "epoch": 7,
-          "loss": 0.611,
-          "validation_macro_f1": 0.7745,
-          "minutes": 5.5
+          "loss": 0.6544,
+          "validation_macro_f1": 0.7567,
+          "minutes": 5.9
         },
         {
           "epoch": 8,
-          "loss": 0.5793,
-          "validation_macro_f1": 0.7803,
-          "minutes": 5.5
+          "loss": 0.6167,
+          "validation_macro_f1": 0.7598,
+          "minutes": 5.9
         },
         {
           "epoch": 9,
-          "loss": 0.5482,
-          "validation_macro_f1": 0.775,
-          "minutes": 5.5
+          "loss": 0.5827,
+          "validation_macro_f1": 0.7698,
+          "minutes": 5.9
         },
         {
           "epoch": 10,
-          "loss": 0.5152,
-          "validation_macro_f1": 0.7825,
-          "minutes": 5.5
+          "loss": 0.5595,
+          "validation_macro_f1": 0.7637,
+          "minutes": 5.9
         },
         {
           "epoch": 11,
-          "loss": 0.4825,
-          "validation_macro_f1": 0.7907,
-          "minutes": 5.5
+          "loss": 0.526,
+          "validation_macro_f1": 0.7721,
+          "minutes": 5.9
         },
         {
           "epoch": 12,
-          "loss": 0.4673,
-          "validation_macro_f1": 0.7919,
-          "minutes": 5.5
+          "loss": 0.5022,
+          "validation_macro_f1": 0.7637,
+          "minutes": 6.0
         },
         {
           "epoch": 13,
-          "loss": 0.4517,
-          "validation_macro_f1": 0.7954,
-          "minutes": 5.5
+          "loss": 0.4886,
+          "validation_macro_f1": 0.7641,
+          "minutes": 6.1
         },
         {
           "epoch": 14,
-          "loss": 0.4417,
-          "validation_macro_f1": 0.7883,
-          "minutes": 5.5
+          "loss": 0.4724,
+          "validation_macro_f1": 0.7695,
+          "minutes": 6.1
         },
         {
           "epoch": 15,
-          "loss": 0.4411,
-          "validation_macro_f1": 0.7886,
-          "minutes": 5.5
+          "loss": 0.4666,
+          "validation_macro_f1": 0.7713,
+          "minutes": 6.1
         }
       ]
     },
     "vit_small_patch14_reg4_dinov2 without Cataract dataset and PCO-nAMD": {
-      "photos": 19176,
+      "photos": 19844,
       "history": [
         {
           "epoch": 1,
-          "loss": 1.1629,
-          "validation_macro_f1": 0.6864,
-          "minutes": 6.0
+          "loss": 1.1863,
+          "validation_macro_f1": 0.6804,
+          "minutes": 6.8
         },
         {
           "epoch": 2,
-          "loss": 0.9598,
-          "validation_macro_f1": 0.7029,
-          "minutes": 6.0
+          "loss": 0.98,
+          "validation_macro_f1": 0.6996,
+          "minutes": 6.7
         },
         {
           "epoch": 3,
-          "loss": 0.8508,
-          "validation_macro_f1": 0.7131,
-          "minutes": 6.0
+          "loss": 0.892,
+          "validation_macro_f1": 0.6947,
+          "minutes": 6.7
         },
         {
           "epoch": 4,
-          "loss": 0.7929,
-          "validation_macro_f1": 0.7328,
-          "minutes": 6.0
+          "loss": 0.8256,
+          "validation_macro_f1": 0.7076,
+          "minutes": 6.7
         },
         {
           "epoch": 5,
-          "loss": 0.7293,
-          "validation_macro_f1": 0.7499,
-          "minutes": 6.0
+          "loss": 0.7734,
+          "validation_macro_f1": 0.7263,
+          "minutes": 6.7
         },
         {
           "epoch": 6,
-          "loss": 0.6748,
-          "validation_macro_f1": 0.755,
-          "minutes": 6.0
+          "loss": 0.7096,
+          "validation_macro_f1": 0.7265,
+          "minutes": 6.7
         },
         {
           "epoch": 7,
-          "loss": 0.6123,
-          "validation_macro_f1": 0.7716,
-          "minutes": 6.0
+          "loss": 0.6543,
+          "validation_macro_f1": 0.7417,
+          "minutes": 6.7
         },
         {
           "epoch": 8,
-          "loss": 0.5734,
-          "validation_macro_f1": 0.7713,
-          "minutes": 6.0
+          "loss": 0.606,
+          "validation_macro_f1": 0.7496,
+          "minutes": 6.7
         },
         {
           "epoch": 9,
-          "loss": 0.5357,
-          "validation_macro_f1": 0.7679,
-          "minutes": 6.0
+          "loss": 0.5652,
+          "validation_macro_f1": 0.7499,
+          "minutes": 6.7
         },
         {
           "epoch": 10,
-          "loss": 0.5226,
-          "validation_macro_f1": 0.7695,
-          "minutes": 6.0
+          "loss": 0.5586,
+          "validation_macro_f1": 0.7526,
+          "minutes": 6.7
         }
       ]
     },
     "efficientnet_b3 without FIVES and CSDI": {
-      "photos": 19046,
+      "photos": 19723,
       "history": [
         {
           "epoch": 1,
-          "loss": 1.2084,
-          "validation_macro_f1": 0.6261,
-          "minutes": 5.5
+          "loss": 1.2395,
+          "validation_macro_f1": 0.6207,
+          "minutes": 6.1
         },
         {
           "epoch": 2,
-          "loss": 0.8401,
-          "validation_macro_f1": 0.7132,
-          "minutes": 5.5
+          "loss": 0.8803,
+          "validation_macro_f1": 0.7144,
+          "minutes": 6.1
         },
         {
           "epoch": 3,
-          "loss": 0.7794,
-          "validation_macro_f1": 0.7375,
-          "minutes": 5.5
+          "loss": 0.8112,
+          "validation_macro_f1": 0.7195,
+          "minutes": 6.1
         },
         {
           "epoch": 4,
-          "loss": 0.7146,
-          "validation_macro_f1": 0.7532,
-          "minutes": 5.5
+          "loss": 0.7609,
+          "validation_macro_f1": 0.7385,
+          "minutes": 6.1
         },
         {
           "epoch": 5,
-          "loss": 0.6706,
-          "validation_macro_f1": 0.7615,
-          "minutes": 5.5
+          "loss": 0.7127,
+          "validation_macro_f1": 0.7515,
+          "minutes": 6.1
         },
         {
           "epoch": 6,
-          "loss": 0.6287,
-          "validation_macro_f1": 0.7702,
-          "minutes": 5.5
+          "loss": 0.6702,
+          "validation_macro_f1": 0.7694,
+          "minutes": 6.0
         },
         {
           "epoch": 7,
-          "loss": 0.5952,
-          "validation_macro_f1": 0.7726,
-          "minutes": 5.5
+          "loss": 0.6398,
+          "validation_macro_f1": 0.7795,
+          "minutes": 6.0
         },
         {
           "epoch": 8,
-          "loss": 0.5608,
-          "validation_macro_f1": 0.7722,
-          "minutes": 5.5
+          "loss": 0.5893,
+          "validation_macro_f1": 0.7758,
+          "minutes": 6.1
         },
         {
           "epoch": 9,
-          "loss": 0.5358,
-          "validation_macro_f1": 0.7829,
-          "minutes": 5.5
+          "loss": 0.5768,
+          "validation_macro_f1": 0.7765,
+          "minutes": 6.1
         },
         {
           "epoch": 10,
-          "loss": 0.4975,
-          "validation_macro_f1": 0.7831,
-          "minutes": 5.5
+          "loss": 0.5429,
+          "validation_macro_f1": 0.7828,
+          "minutes": 6.1
         },
         {
           "epoch": 11,
-          "loss": 0.4808,
-          "validation_macro_f1": 0.7867,
-          "minutes": 5.5
+          "loss": 0.5116,
+          "validation_macro_f1": 0.7931,
+          "minutes": 6.0
         },
         {
           "epoch": 12,
-          "loss": 0.4509,
-          "validation_macro_f1": 0.7807,
-          "minutes": 5.5
+          "loss": 0.4863,
+          "validation_macro_f1": 0.797,
+          "minutes": 6.0
         },
         {
           "epoch": 13,
-          "loss": 0.4382,
-          "validation_macro_f1": 0.7911,
-          "minutes": 5.5
+          "loss": 0.4697,
+          "validation_macro_f1": 0.8007,
+          "minutes": 6.0
         },
         {
           "epoch": 14,
-          "loss": 0.4246,
-          "validation_macro_f1": 0.7943,
-          "minutes": 5.5
+          "loss": 0.4665,
+          "validation_macro_f1": 0.7932,
+          "minutes": 6.0
         },
         {
           "epoch": 15,
-          "loss": 0.4252,
-          "validation_macro_f1": 0.7914,
-          "minutes": 5.5
+          "loss": 0.4592,
+          "validation_macro_f1": 0.793,
+          "minutes": 6.0
         }
       ]
     },
     "vit_small_patch14_reg4_dinov2 without FIVES and CSDI": {
-      "photos": 19046,
+      "photos": 19723,
       "history": [
         {
           "epoch": 1,
-          "loss": 1.1473,
-          "validation_macro_f1": 0.6941,
-          "minutes": 6.0
+          "loss": 1.1868,
+          "validation_macro_f1": 0.686,
+          "minutes": 6.6
         },
         {
           "epoch": 2,
-          "loss": 0.9463,
-          "validation_macro_f1": 0.7175,
-          "minutes": 5.9
+          "loss": 0.9811,
+          "validation_macro_f1": 0.6975,
+          "minutes": 6.6
         },
         {
           "epoch": 3,
-          "loss": 0.8409,
-          "validation_macro_f1": 0.7442,
-          "minutes": 5.9
+          "loss": 0.886,
+          "validation_macro_f1": 0.7001,
+          "minutes": 6.6
         },
         {
           "epoch": 4,
-          "loss": 0.7711,
-          "validation_macro_f1": 0.7465,
-          "minutes": 5.9
+          "loss": 0.8241,
+          "validation_macro_f1": 0.714,
+          "minutes": 6.6
         },
         {
           "epoch": 5,
-          "loss": 0.7121,
-          "validation_macro_f1": 0.7538,
-          "minutes": 5.9
+          "loss": 0.7643,
+          "validation_macro_f1": 0.7349,
+          "minutes": 6.6
         },
         {
           "epoch": 6,
-          "loss": 0.6536,
-          "validation_macro_f1": 0.7668,
-          "minutes": 5.9
+          "loss": 0.6995,
+          "validation_macro_f1": 0.7442,
+          "minutes": 6.6
         },
         {
           "epoch": 7,
-          "loss": 0.6048,
-          "validation_macro_f1": 0.77,
-          "minutes": 5.9
+          "loss": 0.6427,
+          "validation_macro_f1": 0.757,
+          "minutes": 6.6
         },
         {
           "epoch": 8,
-          "loss": 0.557,
-          "validation_macro_f1": 0.7815,
-          "minutes": 5.9
+          "loss": 0.5863,
+          "validation_macro_f1": 0.764,
+          "minutes": 6.6
         },
         {
           "epoch": 9,
-          "loss": 0.523,
-          "validation_macro_f1": 0.7774,
-          "minutes": 5.9
+          "loss": 0.5592,
+          "validation_macro_f1": 0.7653,
+          "minutes": 6.6
         },
         {
           "epoch": 10,
-          "loss": 0.5019,
-          "validation_macro_f1": 0.7771,
-          "minutes": 5.9
+          "loss": 0.5453,
+          "validation_macro_f1": 0.7665,
+          "minutes": 6.6
         }
       ]
     },
     "efficientnet_b3 without HYGD and FD3611": {
-      "photos": 16595,
+      "photos": 17273,
       "history": [
         {
           "epoch": 1,
-          "loss": 1.2743,
-          "validation_macro_f1": 0.5706,
-          "minutes": 4.8
+          "loss": 1.2823,
+          "validation_macro_f1": 0.5727,
+          "minutes": 5.3
         },
         {
           "epoch": 2,
-          "loss": 0.8793,
-          "validation_macro_f1": 0.6683,
-          "minutes": 4.8
+          "loss": 0.9128,
+          "validation_macro_f1": 0.6601,
+          "minutes": 5.3
         },
         {
           "epoch": 3,
-          "loss": 0.8059,
-          "validation_macro_f1": 0.6971,
-          "minutes": 4.8
+          "loss": 0.8587,
+          "validation_macro_f1": 0.6932,
+          "minutes": 5.3
         },
         {
           "epoch": 4,
-          "loss": 0.7725,
-          "validation_macro_f1": 0.7348,
-          "minutes": 4.8
+          "loss": 0.7993,
+          "validation_macro_f1": 0.7258,
+          "minutes": 5.2
         },
         {
           "epoch": 5,
-          "loss": 0.7282,
-          "validation_macro_f1": 0.7493,
-          "minutes": 4.8
+          "loss": 0.7596,
+          "validation_macro_f1": 0.7287,
+          "minutes": 5.3
         },
         {
           "epoch": 6,
-          "loss": 0.6921,
-          "validation_macro_f1": 0.7585,
-          "minutes": 4.8
+          "loss": 0.7298,
+          "validation_macro_f1": 0.7526,
+          "minutes": 5.2
         },
         {
           "epoch": 7,
-          "loss": 0.6495,
-          "validation_macro_f1": 0.7645,
-          "minutes": 4.8
+          "loss": 0.6832,
+          "validation_macro_f1": 0.7631,
+          "minutes": 5.2
         },
         {
           "epoch": 8,
-          "loss": 0.6101,
-          "validation_macro_f1": 0.7622,
-          "minutes": 4.8
+          "loss": 0.6518,
+          "validation_macro_f1": 0.7644,
+          "minutes": 5.2
         },
         {
           "epoch": 9,
-          "loss": 0.5821,
-          "validation_macro_f1": 0.7645,
-          "minutes": 4.8
+          "loss": 0.6179,
+          "validation_macro_f1": 0.7739,
+          "minutes": 5.2
         },
         {
           "epoch": 10,
-          "loss": 0.553,
-          "validation_macro_f1": 0.77,
-          "minutes": 4.8
+          "loss": 0.5803,
+          "validation_macro_f1": 0.7846,
+          "minutes": 5.2
         },
         {
           "epoch": 11,
-          "loss": 0.5257,
-          "validation_macro_f1": 0.7812,
-          "minutes": 4.8
+          "loss": 0.5561,
+          "validation_macro_f1": 0.7823,
+          "minutes": 5.2
         },
         {
           "epoch": 12,
-          "loss": 0.5056,
-          "validation_macro_f1": 0.7745,
-          "minutes": 4.8
+          "loss": 0.5296,
+          "validation_macro_f1": 0.78,
+          "minutes": 5.2
         },
         {
           "epoch": 13,
-          "loss": 0.485,
-          "validation_macro_f1": 0.7764,
-          "minutes": 4.9
+          "loss": 0.5117,
+          "validation_macro_f1": 0.78,
+          "minutes": 5.3
         },
         {
           "epoch": 14,
-          "loss": 0.4779,
-          "validation_macro_f1": 0.7787,
-          "minutes": 4.9
+          "loss": 0.5077,
+          "validation_macro_f1": 0.7798,
+          "minutes": 5.4
         },
         {
           "epoch": 15,
-          "loss": 0.4729,
-          "validation_macro_f1": 0.7793,
-          "minutes": 4.9
+          "loss": 0.504,
+          "validation_macro_f1": 0.779,
+          "minutes": 5.3
         }
       ]
     },
     "vit_small_patch14_reg4_dinov2 without HYGD and FD3611": {
-      "photos": 16595,
+      "photos": 17273,
       "history": [
         {
           "epoch": 1,
-          "loss": 1.2115,
-          "validation_macro_f1": 0.6816,
-          "minutes": 5.4
+          "loss": 1.2301,
+          "validation_macro_f1": 0.6524,
+          "minutes": 6.0
         },
         {
           "epoch": 2,
-          "loss": 0.9857,
-          "validation_macro_f1": 0.7027,
-          "minutes": 5.4
+          "loss": 1.009,
+          "validation_macro_f1": 0.6682,
+          "minutes": 6.0
         },
         {
           "epoch": 3,
-          "loss": 0.8749,
-          "validation_macro_f1": 0.7135,
-          "minutes": 5.4
+          "loss": 0.9173,
+          "validation_macro_f1": 0.6902,
+          "minutes": 6.0
         },
         {
           "epoch": 4,
-          "loss": 0.8278,
-          "validation_macro_f1": 0.7273,
-          "minutes": 5.4
+          "loss": 0.8462,
+          "validation_macro_f1": 0.6966,
+          "minutes": 6.0
         },
         {
           "epoch": 5,
-          "loss": 0.7701,
-          "validation_macro_f1": 0.7429,
-          "minutes": 5.3
+          "loss": 0.8077,
+          "validation_macro_f1": 0.709,
+          "minutes": 6.0
         },
         {
           "epoch": 6,
-          "loss": 0.7144,
-          "validation_macro_f1": 0.7492,
-          "minutes": 5.3
+          "loss": 0.7523,
+          "validation_macro_f1": 0.7267,
+          "minutes": 6.0
         },
         {
           "epoch": 7,
-          "loss": 0.6551,
-          "validation_macro_f1": 0.7535,
-          "minutes": 5.3
+          "loss": 0.6881,
+          "validation_macro_f1": 0.7232,
+          "minutes": 6.0
         },
         {
           "epoch": 8,
-          "loss": 0.6028,
-          "validation_macro_f1": 0.7575,
-          "minutes": 5.3
+          "loss": 0.6466,
+          "validation_macro_f1": 0.7324,
+          "minutes": 6.0
         },
         {
           "epoch": 9,
-          "loss": 0.5746,
-          "validation_macro_f1": 0.7634,
-          "minutes": 5.3
+          "loss": 0.6067,
+          "validation_macro_f1": 0.7401,
+          "minutes": 6.0
         },
         {
           "epoch": 10,
-          "loss": 0.5536,
-          "validation_macro_f1": 0.7623,
-          "minutes": 5.3
+          "loss": 0.5904,
+          "validation_macro_f1": 0.7438,
+          "minutes": 6.0
         }
       ]
     },
     "efficientnet_b3 without JSIEC and Chaksu": {
-      "photos": 18455,
+      "photos": 19123,
       "history": [
         {
           "epoch": 1,
-          "loss": 1.2539,
-          "validation_macro_f1": 0.5856,
-          "minutes": 5.4
+          "loss": 1.2697,
+          "validation_macro_f1": 0.5737,
+          "minutes": 6.0
         },
         {
           "epoch": 2,
-          "loss": 0.8621,
-          "validation_macro_f1": 0.6925,
-          "minutes": 5.4
+          "loss": 0.8929,
+          "validation_macro_f1": 0.6838,
+          "minutes": 6.0
         },
         {
           "epoch": 3,
-          "loss": 0.8056,
-          "validation_macro_f1": 0.7104,
-          "minutes": 5.3
+          "loss": 0.8343,
+          "validation_macro_f1": 0.7127,
+          "minutes": 6.0
         },
         {
           "epoch": 4,
-          "loss": 0.7462,
-          "validation_macro_f1": 0.7395,
-          "minutes": 5.4
+          "loss": 0.7824,
+          "validation_macro_f1": 0.725,
+          "minutes": 5.9
         },
         {
           "epoch": 5,
-          "loss": 0.7008,
-          "validation_macro_f1": 0.754,
-          "minutes": 5.4
+          "loss": 0.7376,
+          "validation_macro_f1": 0.7335,
+          "minutes": 6.0
         },
         {
           "epoch": 6,
-          "loss": 0.6634,
-          "validation_macro_f1": 0.7588,
-          "minutes": 5.4
+          "loss": 0.696,
+          "validation_macro_f1": 0.7427,
+          "minutes": 6.0
         },
         {
           "epoch": 7,
-          "loss": 0.6244,
-          "validation_macro_f1": 0.7624,
-          "minutes": 5.4
+          "loss": 0.6628,
+          "validation_macro_f1": 0.7619,
+          "minutes": 5.9
         },
         {
           "epoch": 8,
-          "loss": 0.589,
-          "validation_macro_f1": 0.7696,
-          "minutes": 5.4
+          "loss": 0.6251,
+          "validation_macro_f1": 0.7677,
+          "minutes": 6.0
         },
         {
           "epoch": 9,
-          "loss": 0.5651,
-          "validation_macro_f1": 0.7773,
-          "minutes": 5.4
+          "loss": 0.5932,
+          "validation_macro_f1": 0.7718,
+          "minutes": 6.0
         },
         {
           "epoch": 10,
-          "loss": 0.5271,
-          "validation_macro_f1": 0.7791,
-          "minutes": 5.4
+          "loss": 0.569,
+          "validation_macro_f1": 0.7751,
+          "minutes": 5.9
         },
         {
           "epoch": 11,
-          "loss": 0.5039,
-          "validation_macro_f1": 0.7772,
-          "minutes": 5.4
+          "loss": 0.5401,
+          "validation_macro_f1": 0.7744,
+          "minutes": 5.9
         },
         {
           "epoch": 12,
-          "loss": 0.4763,
-          "validation_macro_f1": 0.7901,
-          "minutes": 5.4
+          "loss": 0.5094,
+          "validation_macro_f1": 0.7808,
+          "minutes": 5.9
         },
         {
           "epoch": 13,
-          "loss": 0.4525,
-          "validation_macro_f1": 0.7873,
-          "minutes": 5.4
+          "loss": 0.493,
+          "validation_macro_f1": 0.7808,
+          "minutes": 5.9
         },
         {
           "epoch": 14,
-          "loss": 0.4465,
-          "validation_macro_f1": 0.792,
-          "minutes": 5.4
+          "loss": 0.4843,
+          "validation_macro_f1": 0.785,
+          "minutes": 5.9
         },
         {
           "epoch": 15,
-          "loss": 0.4437,
-          "validation_macro_f1": 0.7874,
-          "minutes": 5.3
+          "loss": 0.4895,
+          "validation_macro_f1": 0.7896,
+          "minutes": 6.0
         }
       ]
     },
     "vit_small_patch14_reg4_dinov2 without JSIEC and Chaksu": {
-      "photos": 18455,
+      "photos": 19123,
       "history": [
         {
           "epoch": 1,
-          "loss": 1.18,
-          "validation_macro_f1": 0.6567,
-          "minutes": 5.8
+          "loss": 1.2107,
+          "validation_macro_f1": 0.6722,
+          "minutes": 6.5
         },
         {
           "epoch": 2,
-          "loss": 0.9626,
-          "validation_macro_f1": 0.7076,
-          "minutes": 5.8
+          "loss": 0.9915,
+          "validation_macro_f1": 0.687,
+          "minutes": 6.5
         },
         {
           "epoch": 3,
-          "loss": 0.8674,
-          "validation_macro_f1": 0.7159,
-          "minutes": 5.8
+          "loss": 0.9014,
+          "validation_macro_f1": 0.6803,
+          "minutes": 6.5
         },
         {
           "epoch": 4,
-          "loss": 0.7978,
-          "validation_macro_f1": 0.7312,
-          "minutes": 5.8
+          "loss": 0.8441,
+          "validation_macro_f1": 0.6975,
+          "minutes": 6.5
         },
         {
           "epoch": 5,
-          "loss": 0.7263,
-          "validation_macro_f1": 0.7501,
-          "minutes": 5.8
+          "loss": 0.7836,
+          "validation_macro_f1": 0.7124,
+          "minutes": 6.5
         },
         {
           "epoch": 6,
-          "loss": 0.6788,
-          "validation_macro_f1": 0.7524,
-          "minutes": 5.8
+          "loss": 0.7256,
+          "validation_macro_f1": 0.7294,
+          "minutes": 6.5
         },
         {
           "epoch": 7,
-          "loss": 0.6284,
-          "validation_macro_f1": 0.7544,
-          "minutes": 5.8
+          "loss": 0.6683,
+          "validation_macro_f1": 0.7411,
+          "minutes": 6.5
         },
         {
           "epoch": 8,
-          "loss": 0.58,
-          "validation_macro_f1": 0.7675,
-          "minutes": 5.8
+          "loss": 0.6154,
+          "validation_macro_f1": 0.7474,
+          "minutes": 6.5
         },
         {
           "epoch": 9,
-          "loss": 0.5501,
-          "validation_macro_f1": 0.784,
-          "minutes": 5.8
+          "loss": 0.5807,
+          "validation_macro_f1": 0.7469,
+          "minutes": 6.4
         },
         {
           "epoch": 10,
-          "loss": 0.5303,
-          "validation_macro_f1": 0.7787,
-          "minutes": 5.8
+          "loss": 0.5692,
+          "validation_macro_f1": 0.7472,
+          "minutes": 6.4
         }
       ]
     },
     "efficientnet_b3 without nothing": {
-      "photos": 20088,
+      "photos": 20756,
       "history": [
         {
           "epoch": 1,
-          "loss": 1.2168,
-          "validation_macro_f1": 0.5952,
-          "minutes": 5.8
+          "loss": 1.2543,
+          "validation_macro_f1": 0.584,
+          "minutes": 6.3
         },
         {
           "epoch": 2,
-          "loss": 0.8602,
-          "validation_macro_f1": 0.6806,
-          "minutes": 5.7
+          "loss": 0.8914,
+          "validation_macro_f1": 0.6621,
+          "minutes": 6.2
         },
         {
           "epoch": 3,
-          "loss": 0.8004,
-          "validation_macro_f1": 0.7056,
-          "minutes": 5.7
+          "loss": 0.8351,
+          "validation_macro_f1": 0.6996,
+          "minutes": 6.1
         },
         {
           "epoch": 4,
-          "loss": 0.7406,
-          "validation_macro_f1": 0.743,
-          "minutes": 5.7
+          "loss": 0.7678,
+          "validation_macro_f1": 0.7258,
+          "minutes": 6.1
         },
         {
           "epoch": 5,
-          "loss": 0.7044,
-          "validation_macro_f1": 0.7591,
-          "minutes": 5.7
+          "loss": 0.7401,
+          "validation_macro_f1": 0.7278,
+          "minutes": 6.1
         },
         {
           "epoch": 6,
-          "loss": 0.6644,
-          "validation_macro_f1": 0.7558,
-          "minutes": 5.7
+          "loss": 0.6886,
+          "validation_macro_f1": 0.7488,
+          "minutes": 6.1
         },
         {
           "epoch": 7,
-          "loss": 0.6155,
-          "validation_macro_f1": 0.7642,
-          "minutes": 5.7
+          "loss": 0.657,
+          "validation_macro_f1": 0.7624,
+          "minutes": 6.2
         },
         {
           "epoch": 8,
-          "loss": 0.5872,
-          "validation_macro_f1": 0.7733,
-          "minutes": 5.7
+          "loss": 0.6207,
+          "validation_macro_f1": 0.7757,
+          "minutes": 6.2
         },
         {
           "epoch": 9,
-          "loss": 0.5546,
-          "validation_macro_f1": 0.7705,
-          "minutes": 5.7
+          "loss": 0.5893,
+          "validation_macro_f1": 0.7736,
+          "minutes": 6.2
         },
         {
           "epoch": 10,
-          "loss": 0.5253,
-          "validation_macro_f1": 0.7663,
-          "minutes": 5.7
+          "loss": 0.5498,
+          "validation_macro_f1": 0.7747,
+          "minutes": 6.2
         },
         {
           "epoch": 11,
-          "loss": 0.4946,
-          "validation_macro_f1": 0.7762,
-          "minutes": 5.7
+          "loss": 0.5239,
+          "validation_macro_f1": 0.7761,
+          "minutes": 6.2
         },
         {
           "epoch": 12,
-          "loss": 0.4816,
-          "validation_macro_f1": 0.7812,
-          "minutes": 5.7
+          "loss": 0.5035,
+          "validation_macro_f1": 0.7741,
+          "minutes": 6.2
         },
         {
           "epoch": 13,
-          "loss": 0.4624,
-          "validation_macro_f1": 0.7841,
-          "minutes": 5.7
+          "loss": 0.49,
+          "validation_macro_f1": 0.7811,
+          "minutes": 6.1
         },
         {
           "epoch": 14,
-          "loss": 0.4511,
-          "validation_macro_f1": 0.786,
-          "minutes": 5.7
+          "loss": 0.4774,
+          "validation_macro_f1": 0.7824,
+          "minutes": 6.2
         },
         {
           "epoch": 15,
-          "loss": 0.4391,
-          "validation_macro_f1": 0.7832,
-          "minutes": 5.7
+          "loss": 0.4695,
+          "validation_macro_f1": 0.7784,
+          "minutes": 6.2
         }
       ]
     },
     "vit_small_patch14_reg4_dinov2 without nothing": {
-      "photos": 20088,
+      "photos": 20756,
       "history": [
         {
           "epoch": 1,
-          "loss": 1.1497,
-          "validation_macro_f1": 0.6768,
-          "minutes": 6.3
+          "loss": 1.1915,
+          "validation_macro_f1": 0.6621,
+          "minutes": 7.0
         },
         {
           "epoch": 2,
-          "loss": 0.9474,
-          "validation_macro_f1": 0.7095,
-          "minutes": 6.3
+          "loss": 0.9837,
+          "validation_macro_f1": 0.6808,
+          "minutes": 6.9
         },
         {
           "epoch": 3,
-          "loss": 0.851,
-          "validation_macro_f1": 0.7281,
-          "minutes": 6.3
+          "loss": 0.8972,
+          "validation_macro_f1": 0.699,
+          "minutes": 7.0
         },
         {
           "epoch": 4,
-          "loss": 0.7814,
-          "validation_macro_f1": 0.7281,
-          "minutes": 6.3
+          "loss": 0.8167,
+          "validation_macro_f1": 0.7104,
+          "minutes": 6.9
         },
         {
           "epoch": 5,
-          "loss": 0.7377,
-          "validation_macro_f1": 0.7365,
-          "minutes": 6.3
+          "loss": 0.7738,
+          "validation_macro_f1": 0.7221,
+          "minutes": 6.9
         },
         {
           "epoch": 6,
-          "loss": 0.675,
-          "validation_macro_f1": 0.7491,
-          "minutes": 6.3
+          "loss": 0.7172,
+          "validation_macro_f1": 0.7245,
+          "minutes": 6.9
         },
         {
           "epoch": 7,
-          "loss": 0.6141,
-          "validation_macro_f1": 0.7571,
-          "minutes": 6.2
+          "loss": 0.6559,
+          "validation_macro_f1": 0.7396,
+          "minutes": 6.9
         },
         {
           "epoch": 8,
-          "loss": 0.5788,
-          "validation_macro_f1": 0.765,
-          "minutes": 6.3
+          "loss": 0.6095,
+          "validation_macro_f1": 0.7423,
+          "minutes": 6.9
         },
         {
           "epoch": 9,
-          "loss": 0.5343,
-          "validation_macro_f1": 0.7704,
-          "minutes": 6.2
+          "loss": 0.5712,
+          "validation_macro_f1": 0.7528,
+          "minutes": 6.9
         },
         {
           "epoch": 10,
-          "loss": 0.5245,
-          "validation_macro_f1": 0.7713,
-          "minutes": 6.2
+          "loss": 0.5615,
+          "validation_macro_f1": 0.7529,
+          "minutes": 6.9
         }
       ]
     }

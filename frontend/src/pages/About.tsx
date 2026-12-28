@@ -8,7 +8,8 @@ const DATASETS = [
   { name: "RFMiD", url: "https://www.kaggle.com/datasets/andrewmvd/retinal-disease-classification" },
   { name: "APTOS 2019", url: "https://www.kaggle.com/datasets/mariaherrerot/aptos2019" },
   { name: "SMDG (glaucoma, 11 collections)", url: "https://www.kaggle.com/datasets/deathtrooper/multichannel-glaucoma-benchmark-dataset" },
-  { name: "Sylhet eye disease photos", url: "https://www.kaggle.com/datasets/mahin661/eye-disease-classification-fundus-image-dataset" },
+  { name: "Eye Disease Image Dataset", url: "https://www.kaggle.com/datasets/linabennaa/original-eye-disease-image-dataset-mendeley" },
+  { name: "Sylhet eye disease photos (cataract)", url: "https://www.kaggle.com/datasets/mahin661/eye-disease-classification-fundus-image-dataset" },
   { name: "FIVES", url: "https://www.kaggle.com/datasets/mohamedbounechada/fives-a-fundus-image" },
   { name: "JSIEC", url: "https://www.kaggle.com/datasets/linchundan/fundusimage1000" },
   { name: "Cataract dataset", url: "https://www.kaggle.com/datasets/jr2ngb/cataractdataset" },
@@ -39,9 +40,9 @@ const About = () => (
     <h2 className="sr-only">Three tests</h2>
     <TestResults />
     <p className="mt-10 max-w-[42rem]">
-      <strong className="font-semibold">The figures for hospitals it trained on are probably too high.</strong> One of those
-      collections holds only very small copies of its photos. We tried 37 of its glaucoma photos at both sizes: the model was
-      right on 20 of the small copies, but on only 6 of the full-size photos. For most of the others it was unsure.
+      <strong className="font-semibold">The figures for hospitals it trained on are probably too high.</strong> Some of those
+      collections don't say which photos are of the same patient, so photos of one person can be in both training and
+      testing. They also come from the cameras it learned from.
     </p>
 
     <section aria-labelledby="misses" className="mt-[clamp(5rem,10vw,9rem)]">
@@ -75,7 +76,7 @@ const About = () => (
     <section aria-labelledby="mix-ups" className="mt-[clamp(5rem,10vw,9rem)]">
       <h2 id="mix-ups" className="text-title font-light">What it mixes up</h2>
       <p className="mt-4 max-w-[42rem]">
-        Most mistakes are between glaucoma, diabetic retinopathy and normal. Each row is what the photo shows, each
+        The largest mix-up is between glaucoma and normal. Each row is what the photo shows, each
         column the class with the highest score. {KNOWN.photos.toLocaleString("en")} photos from known hospitals.
       </p>
       <div className="mt-8 overflow-x-auto" tabIndex={0} role="region" aria-label="Mix-ups table">
@@ -108,7 +109,7 @@ const About = () => (
           <li>It names four conditions only. Anything else is "another condition", or missed.</li>
           <li>A high score doesn't mean it is right.</li>
           <li>The heatmap comes from one of its two models, and can point at the edge of the photo rather than the disease.</li>
-          <li>It refused 1,185 of 1,200 pictures that weren't eye photos, so a few get through.</li>
+          <li>It refused 1,182 of 1,200 pictures that weren't eye photos, so a few get through.</li>
         </ul>
       </section>
 

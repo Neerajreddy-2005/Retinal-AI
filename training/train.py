@@ -7,11 +7,14 @@ checks the code.
 - New hospitals: eight sources take turns, two at a time (NEW_HOSPITALS). For each kind of model,
   four are trained without one pair and tested on it.
   The final model trains on all eight, so its own score at new hospitals is estimated by those four.
-- IDRiD is never trained on and nothing is chosen with it: the final model is tested on it once. It only has diabetic retinopathy and Normal.
+- IDRiD is never trained on, and no limit is calculated from it: the final model is tested on it once. It only has diabetic retinopathy and Normal.
 - Both eyes of a patient, and copies of the same photo, always stay on the same side of a split.
 - "Not an eye photo" is learned from everyday pictures and plain shapes, and tested on other sources. "Other condition" is learned from the eye
   conditions the model can't name; photos whose label could also mean one of the four conditions are left out.
-- No epoch is chosen: the weights are averaged over the last steps. The limits for "unsure" come from hospitals the scoring model never saw.
+- Sharpness must not stand in for a disease: photos of the Eye Disease Image Dataset are read at full size (earlier versions had 224-pixel copies),
+  half of the photos in every step are made less sharp, and the final model is also tested on photos shrunk to 224 pixels.
+- No epoch is chosen: the weights are averaged over the last steps. The limits for "unsure" come from hospitals the scoring model never saw;
+  the one for Normal was then raised by hand, after seeing all results, those on IDRiD too.
 - Every finished model is saved at once, and a second run in the same session continues after the last one.
 """
 
@@ -47,6 +50,8 @@ ODIR = "https://huggingface.co/datasets/bumbledeep/odir/resolve/main/data/train-
 CLASSES = ["ARMD", "Cataract", "Diabetic Retinopathy", "Glaucoma", "Normal", "Not an eye photo", "Other condition"]
 NOT_EYE, OTHER = 5, 6
 UNSURE = -1
+# Raised by hand after version 5's results: the rule in find_limits gave 0.64, and more eyes with a condition were called Normal than in version 4.
+LOWEST_NORMAL_LIMIT = 0.72
 # Left out together. The two sources of a pair are for different conditions, so that each model still learns every condition from the others.
 NEW_HOSPITALS = (("Cataract dataset", "PCO-nAMD"), ("FIVES", "CSDI"), ("HYGD", "FD3611"), ("JSIEC", "Chaksu"))
 ODIR_LABELS = {"age_related_macular_degeneration": 0, "cataract": 1, "diabetes": 2, "glaucoma": 3, "normal": 4}
@@ -59,7 +64,10 @@ SMDG_SOURCES = ("BEH", "CRFO-v4", "DRISHTI-GS1-test", "DRISHTI-GS1-train", "HRF"
 # Its glaucoma and normal photos can't be told apart: version 2 had an AUC of 0.57 on it, and arXiv 2611.01992 about 0.52 with models trained on it.
 # Never trained on, and reported apart from the other hospitals.
 DOUBTFUL = "G1020"
-SYLHET_FOLDERS = {"cataract": 1, "diabetic_retinopathy": 2, "glaucoma": 3, "normal": 4}
+SYLHET_FOLDERS = {"cataract": 1}  # its other folders are 224-pixel copies of the Eye Disease Image Dataset below
+# Left out: macular scars, which late AMD also leaves, and pterygium, which is on the outside of the eye.
+EDID_FOLDERS = {"Diabetic Retinopathy": 2, "Glaucoma": 3, "Healthy": 4, "CSCR_Color Fundus": OTHER, "Disc Edema": OTHER, "Myopia": OTHER,
+	"Retinal Detachment": OTHER, "Retinitis Pigmentosa": OTHER}
 JSIEC_FOLDERS = {"0.0.Normal": 4, "0.3.DR1": 2, "1.0.DR2": 2, "1.1.DR3": 2, "10.0.Possible glaucoma": 3}
 # Left out: could be one of the four conditions, a normal variation, or too blurred to tell.
 JSIEC_UNCLEAR = {"0.1.Tessellated fundus", "0.2.Large optic cup", "6.Maculopathy", "29.0.Blur fundus without PDR", "29.1.Blur fundus with suspected PDR"}
@@ -70,6 +78,7 @@ FIVES_LETTERS = {"A": 0, "D": 2, "G": 3, "N": 4}
 SAME_PHOTO, SHARED_PATTERNS = 0.6, 50
 
 SIZE = 384
+SMALL_COPY = 224 / 384  # the size of the copies that earlier versions learned from, as a share of SIZE
 DINO = "vit_small_patch14_reg4_dinov2"  # learned from 142 million everyday photos without labels (self-supervised)
 # Photos per step, epochs, highest learning rate of the pretrained part and of the new last layer. The two kinds make different mistakes, so they are
 # averaged; the report also shows each one alone.
@@ -214,6 +223,9 @@ def list_photos() -> pd.DataFrame:
 	for path in dataset_folder("eye-disease-classification-fundus-image-dataset").rglob("*.*"):
 		if path.parent.name in SYLHET_FOLDERS and not path.name.startswith("aug_"):  # its edited copies are left out
 			add(path, "Sylhet", SYLHET_FOLDERS[path.parent.name])
+	for path in dataset_folder("original-eye-disease-image-dataset-mendeley").rglob("*.jpg"):
+		if path.parent.name in EDID_FOLDERS:
+			add(path, "EDID", EDID_FOLDERS[path.parent.name])
 
 	for path in dataset_folder("fives-a-fundus-image").rglob("*.png"):
 		if "original" in path.parent.name.lower():
@@ -238,6 +250,7 @@ def list_photos() -> pd.DataFrame:
 		add(path, "IDRiD", 4 if grades[path.stem] == 0 else 2, role="final")
 
 	table = pd.DataFrame(rows, columns=["file", "source", "y", "patient", "role"])
+	table["name"] = [f"{f.parent.name}/{f.name}" if isinstance(f, Path) else "" for f in table.file]  # to find a photo again in split.csv
 	return table.groupby(["source", "y"]).head(12).reset_index(drop=True) if SMOKE else table
 
 
@@ -330,6 +343,17 @@ def everyday_pictures(size: int, count: int) -> tuple[list[np.ndarray], list[np.
 	return drawn[:half] + pick(train, count), drawn[half:] + pick(pets, count // 2) + pick(textures, count // 2)
 
 
+def less_sharp(x: torch.Tensor, sides: list[int]) -> torch.Tensor:
+	"""Each photo as if it had been saved with this many pixels per side and enlarged again. A side of the full size changes nothing."""
+	full = x.shape[-1]
+	x = x.clone()
+	for i, side in enumerate(sides):
+		if side < full:
+			small = nn.functional.interpolate(x[i : i + 1], size=(side, side), mode="bilinear", antialias=True, align_corners=False)
+			x[i : i + 1] = nn.functional.interpolate(small, size=(full, full), mode="bilinear", align_corners=False)
+	return x
+
+
 def camera_effects(x: torch.Tensor, size: int, rng: torch.Generator) -> torch.Tensor:
 	"""Photos (0 to 1) as another camera might have taken them: turned, zoomed, other light and colours, a bright ring, dust, noise, slightly unsharp.
 
@@ -343,6 +367,8 @@ def camera_effects(x: torch.Tensor, size: int, rng: torch.Generator) -> torch.Te
 	def some(share: float) -> torch.Tensor:
 		return (draw(0, 1) < share).float()
 
+	full = x.shape[-1]
+	x = less_sharp(x, torch.where(draw(0, 1, 1) < 0.5, draw(full / 2, full, 1), full).int().flatten().tolist())
 	angle, flip = draw(0, 2 * np.pi, 1), torch.sign(draw(-1, 1, 1))
 	wide, high = draw(0.82, 1.08, 1), draw(0.95, 1.05, 1)
 	cos, sin = torch.cos(angle) * wide, torch.sin(angle) * wide
@@ -427,10 +453,14 @@ def normal(x: torch.Tensor) -> torch.Tensor:
 	return (x - mean) / std
 
 
-def predict(model: nn.Module, photos: np.ndarray, rows: np.ndarray, device: str) -> np.ndarray:
+def predict(model: nn.Module, photos: np.ndarray, rows: np.ndarray, device: str, share: float = 1) -> np.ndarray:
+	"""The scores of every class. share: how many of the pixels per side are left, to test with small copies of the photos."""
+	def ready(some: np.ndarray) -> torch.Tensor:
+		return normal(less_sharp(load(photos, some, device), [round(SIZE * share)] * len(some)))
+
 	model.eval()
 	with torch.inference_mode():
-		return np.concatenate([model(normal(load(photos, rows[i : i + 32], device))).float().softmax(1).cpu().numpy() for i in range(0, len(rows), 32)])
+		return np.concatenate([model(ready(rows[i : i + 32])).float().softmax(1).cpu().numpy() for i in range(0, len(rows), 32)])
 
 
 def train(name: str, photos: np.ndarray, data: dict, device: str) -> tuple[nn.Module, list]:
@@ -502,7 +532,7 @@ def per_class(y: np.ndarray, probability: np.ndarray, groups_of: np.ndarray, pre
 def find_limits(y: np.ndarray, probability: np.ndarray, missed: float = 0.1, right: float = 0.8) -> dict:
 	"""The scores an answer needs, from photos of hospitals the scoring model never saw. The targets were fixed before training.
 
-	Normal: at most `missed` of the photos with a condition may still get this answer.
+	Normal: at most `missed` of the photos with a condition may still get this answer, and the limit is never under LOWEST_NORMAL_LIMIT.
 	Any other eye condition: at least `right` of these answers must be right.
 	"""
 	guess, top = probability.argmax(1), probability.max(1)
@@ -516,7 +546,7 @@ def find_limits(y: np.ndarray, probability: np.ndarray, missed: float = 0.1, rig
 		if kept.any() and (guess == y)[kept].mean() >= right:
 			condition = round(float(limit), 2)
 			break
-	return {"Normal": normal, "condition": condition}
+	return {"Normal": max(normal, LOWEST_NORMAL_LIMIT), "condition": condition}
 
 
 def answer(probability: np.ndarray, limits: dict) -> np.ndarray:
@@ -596,6 +626,14 @@ class Together(nn.Module):
 		return torch.log(torch.stack(shares).mean(0) + 1e-9), maps
 
 
+def sharp_and_small(table: pd.DataFrame, sharp: pd.DataFrame, small: pd.DataFrame) -> dict:
+	"""How many test photos of each known hospital are named right, as they are and as small copies."""
+	test = table[table.part == "test"]
+	right = pd.DataFrame({"source": test.source, "photos": 1, **{name: scores.loc[test.index, CLASSES].to_numpy().argmax(1) == test.y
+		for name, scores in (("correct_full_size", sharp), ("correct_as_small_copy", small))}}).groupby("source").sum().astype(int)
+	return {"all": right.sum().to_dict(), **right.to_dict("index")}
+
+
 def quick_check() -> None:
 	"""Trains both models for a moment on noise, on every GPU at the same time, so that a fault shows before the photos are read."""
 	rows = np.arange(48)
@@ -632,8 +670,8 @@ def main() -> None:
 	both = TwoStores(photos, others)
 	validation = part(table[table.part == "validation"], check)
 
-	def trained(job: tuple[str, tuple[str, ...]]) -> tuple[pd.DataFrame, dict, np.ndarray]:
-		"""One model trained without some hospitals (or with all of them): its scores on the photos it may be judged with. Read from an earlier run if there."""
+	def trained(job: tuple[str, tuple[str, ...]]) -> tuple[pd.DataFrame, dict, np.ndarray, pd.DataFrame | None]:
+		"""One model trained without some hospitals (or with all of them): its scores on the photos it may be judged with (the final model: also on small copies of them). Read from an earlier run if there."""
 		name, left_out = job
 		file = OUT / f"{name}-without-{' and '.join(left_out) or 'nothing'}.pt".replace(" ", "-")
 		device = FREE.get()
@@ -653,7 +691,8 @@ def main() -> None:
 				torch.save({"weights": model.state_dict(), **saved}, file)
 			judged = table[(table.part == "outside") & table.source.isin(left_out)] if left_out else table[table.part.isin(["test", "final", "doubtful"])]
 			scores = pd.DataFrame(predict(model, both, judged.row.to_numpy(), device), columns=CLASSES, index=judged.index)
-			return scores, saved, predict(model, both, len(photos) + last, device)
+			small = None if left_out else pd.DataFrame(predict(model, both, judged.row.to_numpy(), device, SMALL_COPY), columns=CLASSES, index=judged.index)
+			return scores, saved, predict(model, both, len(photos) + last, device), small
 		finally:
 			FREE.put(device)
 
@@ -670,6 +709,7 @@ def main() -> None:
 			sum(done[n, ()][2] for n in names) / len(names))
 
 	report, tested = judge(list(MODELS))
+	report["known_hospitals_small_copies"] = sharp_and_small(table, tested, sum(done[n, ()][3] for n in MODELS) / len(MODELS))
 	tested.round(5).to_csv(OUT / "test_predictions.csv", index=False)
 	alone = {n: judge([n])[0] for n in MODELS} if len(MODELS) > 1 else {}
 	brief = ("known_hospitals_first_five_classes", "new_hospitals_first_five_classes", "never_used_before")

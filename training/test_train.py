@@ -37,6 +37,10 @@ class Answers(unittest.TestCase):
 		self.assertGreaterEqual((given == y)[named].mean(), 0.8)
 		self.assertGreater(named.sum(), 0)
 
+	def test_the_limit_for_normal_is_never_under_the_one_set_by_hand(self):
+		y = np.array([4] * 50 + [2] * 50)
+		self.assertEqual(t.find_limits(y, scores(y.tolist(), [0.9] * 100))["Normal"], t.LOWEST_NORMAL_LIMIT)
+
 	def test_hopeless_scores_get_the_strictest_limits(self):
 		y = np.array([0] * 50)
 		self.assertEqual(t.find_limits(y, scores([4] * 25 + [2] * 25, [0.999] * 50)), {"Normal": 0.99, "condition": 0.95})
@@ -89,6 +93,21 @@ class Training(unittest.TestCase):
 		self.assertTrue(0 <= x.min() and x.max() <= 1)
 		self.assertGreater(x[:, :, 24, 24].mean(1).std(), 0.02)
 		self.assertGreater(x[:, :, 24, 24].min(), 0.05)
+
+	def test_less_sharp_photos_lose_detail_and_full_size_ones_stay(self):
+		x = t.torch.rand(3, 3, 64, 64)
+		out = t.less_sharp(x, [64, 48, 32])
+		self.assertTrue(t.torch.equal(out[0], x[0]))
+		self.assertGreater(out[1].std(), out[2].std())  # less fine detail the smaller it was
+		self.assertLess(out[1].std(), x[1].std())
+		self.assertLess(abs(out[2].mean() - x[2].mean()), 0.02)
+
+	def test_small_copies_are_counted_per_hospital(self):
+		table = pd.DataFrame({"source": ["A", "A", "B", "B"], "y": [4, 2, 3, 3], "part": ["test", "test", "test", "train"]}, index=[5, 6, 7, 8])
+		sharp, small = (pd.DataFrame(scores(g, [0.9] * 3), columns=t.CLASSES, index=i) for g, i in (([4, 2, 3], [5, 6, 7]), ([3, 2, 4], [7, 6, 5])))
+		self.assertEqual(t.sharp_and_small(table, sharp, small)["all"], {"photos": 3, "correct_full_size": 3, "correct_as_small_copy": 3})
+		small.loc[5] = small.loc[7].to_numpy()
+		self.assertEqual(t.sharp_and_small(table, sharp, small)["A"], {"photos": 2, "correct_full_size": 2, "correct_as_small_copy": 1})
 
 	def test_photos_and_everyday_pictures_share_one_numbering(self):
 		both = t.TwoStores(np.full((3, 2, 2, 3), 1, np.uint8), np.full((2, 2, 2, 3), 9, np.uint8))

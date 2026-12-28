@@ -26,7 +26,7 @@ export const prerender = (): Plugin => ({
     const { render } = await import(pathToFileURL(path.join(RENDERER, "prerender.js")).href);
     for (const [pathname, file] of Object.entries(PAGES)) {
       const { html, title } = render(pathname);
-      const firstPhoto = pathname === "/" ? html.match(/\/samples\/[\w-]+\.webp/)?.[0] : undefined;
+      const firstPhoto = pathname === "/" ? html.match(/\/samples\/[\w-]+\.webp[^"]*/)?.[0] : undefined;
       const links = firstPhoto ? [...early, `<link rel="preload" href="${firstPhoto}" as="image" fetchpriority="high" />`] : early;
       const page = shell
         .replace(/<title>.*<\/title>/, () => `${links.join("\n    ")}\n    <title>${title}</title>`)

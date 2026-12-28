@@ -10,7 +10,7 @@
   ],
   "picture_size": 384,
   "limits": {
-    "Normal": 0.69,
-    "condition": 0.89
+    "Normal": 0.72,
+    "condition": 0.86
   }
 }

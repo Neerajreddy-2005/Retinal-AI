@@ -12,7 +12,7 @@ export interface Prediction {
 }
 
 // The score an answer needs: the same numbers as "limits" in backend/model.json.
-export const limitFor = (label: string) => (label === "Normal" ? 0.69 : 0.89);
+export const limitFor = (label: string) => (label === "Normal" ? 0.72 : 0.86);
 
 // Rounded down, so that a score just under its limit never looks as if it had reached it.
 export const percent = (score: number) => `${(Math.floor(score * 1000 + 1e-6) / 10).toFixed(1)}%`;

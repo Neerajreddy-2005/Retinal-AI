@@ -349,7 +349,7 @@ const Home = () => {
       <section aria-labelledby="how-often" className="page py-[clamp(5rem,11vw,10rem)]">
         <h2 id="how-often" className="max-w-[13ch] text-display font-light">At a new hospital, it is often unsure</h2>
         <p className="mb-[clamp(2.5rem,6vw,5rem)] mt-6 max-w-[38rem] text-lg">
-          Six samples prove little. These are the results on 10,509 test photos.{" "}
+          Six samples prove little. These are the results on 10,681 test photos.{" "}
           <Link to="/about" className="link font-semibold">See where it goes wrong</Link>
         </p>
         <TestResults />
